@@ -1,7 +1,7 @@
 import { useAdminApi, useUserApi } from "~/composables/api";
-import type { HouseholdCreate, HouseholdInDB } from "~/lib/api/types/household";
+import type { HouseholdCreate, HouseholdOut } from "~/lib/api/types/household";
 
-const householdSelfRef = ref<HouseholdInDB | null>(null);
+const householdSelfRef = ref<HouseholdOut | null>(null);
 const loading = ref(false);
 
 export function resetHouseholdSelf() {
@@ -9,18 +9,21 @@ export function resetHouseholdSelf() {
   loading.value = false;
 }
 
-export const useHouseholdSelf = function () {
+export const useHouseholdSelf = function ({ autoFetch = true } = {}) {
   const api = useUserApi();
   const auth = useMealieAuth();
 
   async function refreshHouseholdSelf() {
-    if (!auth.user.value) {
+    const user = auth.user.value;
+    if (!user) {
       householdSelfRef.value = null;
       return;
     }
     loading.value = true;
     const { data } = await api.households.getCurrentUserHousehold();
-    householdSelfRef.value = data;
+    if (auth.user.value?.id === user.id && auth.user.value.householdId === user.householdId) {
+      householdSelfRef.value = data;
+    }
     loading.value = false;
   }
 
@@ -53,7 +56,7 @@ export const useHouseholdSelf = function () {
     },
   };
 
-  const household = actions.get();
+  const household = autoFetch ? actions.get() : householdSelfRef;
 
   return { actions, household };
 };
@@ -61,7 +64,7 @@ export const useHouseholdSelf = function () {
 export const useAdminHouseholds = function () {
   const api = useAdminApi();
   const loading = ref(false);
-  const households = ref<HouseholdInDB[] | null>(null);
+  const households = ref<HouseholdOut[] | null>(null);
 
   async function getAllHouseholds() {
     loading.value = true;

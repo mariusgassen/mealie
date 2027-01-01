@@ -87,13 +87,17 @@
             data management and mutation system we're using.
           -->
           <div>
-            <RecipePageInfoEditor v-if="isEditMode" v-model="recipe" />
+            <v-form v-if="isEditMode" ref="infoForm" @submit.prevent>
+              <RecipePageInfoEditor v-model="recipe" />
+            </v-form>
           </div>
           <div>
             <RecipePageEditorToolbar v-if="isEditForm" v-model="recipe" />
           </div>
           <div>
-            <RecipePageIngredientEditor v-if="isEditForm" v-model="recipe" />
+            <v-form v-if="isEditForm" ref="ingredientForm" @submit.prevent>
+              <RecipePageIngredientEditor v-model="recipe" />
+            </v-form>
           </div>
 
           <!--
@@ -112,6 +116,7 @@
               <!-- Pinned beside the steps on desktop so quantities stay in view while reading -->
               <v-card
                 v-if="!isEditForm"
+<<<<<<< HEAD
                 flat
                 class="recipe-ingredients-card px-4 pb-3"
               >
@@ -123,6 +128,16 @@
                 />
               </v-card>
               <RecipePageOrganizers v-if="$vuetify.display.mdAndUp" v-model="recipe" @item-selected="chipClicked" />
+=======
+                :recipe="displayedRecipe"
+                :scale="scale"
+                :ingredient-storage-key="ingredientStorageKey"
+                class="pr-2"
+              />
+              <v-form v-if="$vuetify.display.mdAndUp" ref="sidebarForm" @submit.prevent>
+                <RecipePageOrganizers v-model="recipe" class="pr-2" @item-selected="chipClicked" />
+              </v-form>
+>>>>>>> upstream/mealie-next
             </v-col>
             <!--
               the right column is always rendered, but it's layout width is determined by where the left column is
@@ -144,9 +159,9 @@
                   {{ $t("general.add") }}
                 </BaseButton>
               </div>
-              <div v-if="!$vuetify.display.mdAndUp">
+              <v-form v-if="!$vuetify.display.mdAndUp" ref="organizersForm" @submit.prevent>
                 <RecipePageOrganizers v-model="recipe" />
-              </div>
+              </v-form>
               <RecipeNotes v-model="recipe.notes" :edit="isEditForm" />
             </v-col>
           </v-row>
@@ -161,6 +176,7 @@
       />
       <RecipePrintContainer :recipe="displayedRecipe" :scale="scale" />
     </v-container>
+<<<<<<< HEAD
     <!-- Cook mode, one step at a time: the step plus the ingredients and amounts it needs -->
     <RecipePageCookSteps
       v-if="isCookMode && !isEditForm && cookView === 'steps'"
@@ -170,6 +186,25 @@
       @close="toggleCookMode()"
     />
     <!-- Cook mode displayes two columns with ingredients and instructions side by side, each being scrolled individually, allowing to view both at the same time -->
+=======
+    <!-- Floating save button when toolbar scrolls out of view -->
+    <v-fab
+      v-if="isEditMode && !toolbarVisible"
+      color="success"
+      location="bottom end"
+      size="large"
+      app
+      appear
+      class="d-print-none"
+      @click="saveRecipe"
+    >
+      <v-icon>{{ $globals.icons.save }}</v-icon>
+      <v-tooltip activator="parent" location="left">
+        {{ $t("general.save") }}
+      </v-tooltip>
+    </v-fab>
+    <!-- Cook mode displays two columns with ingredients and instructions side by side, each being scrolled individually, allowing to view both at the same time -->
+>>>>>>> upstream/mealie-next
     <!-- The calc is to account for the navabar height (48px) -->
     <v-sheet
       v-show="isCookMode && cookView === 'all' && !hasLinkedIngredients"
@@ -295,7 +330,7 @@ import {
 import { useCookModeQuery, type BooleanString } from "~/composables/recipe-page/use-cook-mode-query";
 import { useCookView } from "~/composables/recipe-page/use-cook-view";
 import type { NoUndefinedField } from "~/lib/api/types/non-generated";
-import type { Recipe, RecipeCategory, RecipeIngredient, RecipeStep, RecipeTag, RecipeTool } from "~/lib/api/types/recipe";
+import type { RecipeOut, CategoryOut, RecipeIngredient, RecipeStep, TagOut, ToolOut } from "~/lib/api/types/recipe";
 import { useRouteQuery } from "~/composables/use-router";
 import { useUserApi } from "~/composables/api";
 import { uuid4, deepCopy } from "~/composables/use-utils";
@@ -306,7 +341,7 @@ import { useNavigationWarning } from "~/composables/use-navigation-warning";
 import { useUnitConversion, useUnitSystem } from "~/composables/recipes";
 import { useHouseholdSelf } from "~/composables/use-households";
 
-const recipe = defineModel<NoUndefinedField<Recipe>>({ required: true });
+const recipe = defineModel<RecipeOut>({ required: true });
 
 const display = useDisplay();
 const auth = useMealieAuth();
@@ -344,7 +379,7 @@ const { convertIngredient } = useUnitConversion();
  * mutate in place, so handing them a derived copy would silently drop edits. Conversion is
  * display-only and never reaches anything that saves.
  */
-const displayedRecipe = computed<NoUndefinedField<Recipe>>(() => {
+const displayedRecipe = computed<RecipeOut>(() => {
   if (isEditMode.value || !unitSystem.value) {
     return recipe.value;
   }
@@ -374,7 +409,7 @@ const notLinkedIngredients = computed(() => {
  * this is used to determine if the recipe has been changed since the last save
  * and prompts the user to save if they have unsaved changes.
  */
-const originalRecipe = ref<Recipe | null>(null);
+const originalRecipe = ref<RecipeOut | null>(null);
 const discardDialog = ref(false);
 const pendingRoute = ref<RouteLocationNormalized | null>(null);
 
@@ -392,7 +427,7 @@ function hasUnsavedChanges(): boolean {
 
 function restoreOriginalRecipe() {
   if (originalRecipe.value) {
-    recipe.value = deepCopy(originalRecipe.value) as NoUndefinedField<Recipe>;
+    recipe.value = deepCopy(originalRecipe.value);
   }
 }
 
@@ -435,7 +470,7 @@ onBeforeRouteLeave((to) => {
 
 onUnmounted(() => {
   deactivateNavigationWarning();
-  clearPageState(recipe.value.slug || "");
+  clearPageState(recipe.value.slug);
 });
 const hasLinkedIngredients = computed(() => {
   return recipe.value.recipeInstructions.some(
@@ -490,7 +525,7 @@ watch(isEditMode, (newVal) => {
 });
 
 watch(isParsing, () => {
-  if (!isParsing.value) {
+  if (!isParsing.value && paramsParse.value) {
     paramsParse.value = undefined;
   }
 });
@@ -499,12 +534,31 @@ watch(isParsing, () => {
  * Recipe Save Delete
  */
 
+const infoForm = ref<VForm | null>(null);
+const ingredientForm = ref<VForm | null>(null);
+const sidebarForm = ref<VForm | null>(null);
 const instructionForm = ref<VForm | null>(null);
+const organizersForm = ref<VForm | null>(null);
+
+async function validateForms(): Promise<boolean> {
+  // in page order; only one of the sidebar and organizers forms is shown, depending on the screen size
+  const forms = [infoForm, ingredientForm, sidebarForm, instructionForm, organizersForm].flatMap(form => form.value ?? []);
+  const results = await Promise.all(forms.map(form => form.validate()));
+  if (results.every(result => result.valid)) {
+    return true;
+  }
+
+  // the field can be far from the save button, so take the user to it
+  const invalidField = results.flatMap(result => result.errors)[0];
+  if (invalidField) {
+    document.getElementById(String(invalidField.id))?.focus();
+  }
+  return false;
+}
 
 async function saveRecipe() {
-  if (isEditForm.value) {
-    const { valid } = (await instructionForm.value?.validate()) ?? { valid: false };
-    if (!valid) return;
+  if (isEditForm.value && !(await validateForms())) {
+    return;
   }
   const { data, error } = await api.recipes.updateOne(route.params.slug as string, recipe.value);
   if (!error) {
@@ -513,8 +567,8 @@ async function saveRecipe() {
     }
     setMode(PageMode.VIEW);
   }
-  if (data?.slug) {
-    recipe.value = data as NoUndefinedField<Recipe>;
+  if (data) {
+    recipe.value = data;
     originalRecipe.value = deepCopy(recipe.value);
     if (data.slug !== route.params.slug) {
       router.replace(`/g/${groupSlug.value}/r/` + data.slug);
@@ -593,7 +647,7 @@ function addStep(steps: Array<string> | null = null) {
  * RecipeChip Clicked
  */
 
-function chipClicked(item: RecipeTag | RecipeCategory | RecipeTool, itemType: string) {
+function chipClicked(item: TagOut | CategoryOut | ToolOut, itemType: string) {
   if (!item.id) {
     return;
   }

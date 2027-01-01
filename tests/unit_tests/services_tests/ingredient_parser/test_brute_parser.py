@@ -1,4 +1,5 @@
 import asyncio
+from unittest.mock import Mock
 
 import pytest
 from pydantic import UUID4
@@ -6,22 +7,23 @@ from pydantic import UUID4
 from mealie.db.db_setup import session_context
 from mealie.lang.providers import get_locale_provider
 from mealie.schema.recipe.recipe_ingredient import (
-    CreateIngredientFood,
-    CreateIngredientUnit,
-    IngredientFood,
-    IngredientUnit,
+    IngredientFoodCreate,
+    IngredientFoodOut,
+    IngredientUnitCreate,
+    IngredientUnitOut,
     ParsedIngredient,
     RecipeIngredient,
 )
 from mealie.services.parser_services import RegisteredParser, get_parser
+from mealie.services.parser_services.brute import parse
 
 
 def build_parsed_ing(food: str | None, unit: str | None) -> ParsedIngredient:
     ing = RecipeIngredient(unit=None, food=None)
     if food:
-        ing.food = CreateIngredientFood(name=food)
+        ing.food = IngredientFoodCreate(name=food)
     if unit:
-        ing.unit = CreateIngredientUnit(name=unit)
+        ing.unit = IngredientUnitCreate(name=unit)
 
     return ParsedIngredient(input=None, ingredient=ing)
 
@@ -93,11 +95,15 @@ def build_parsed_ing(food: str | None, unit: str | None) -> ParsedIngredient:
         pytest.param("2 Tbsp cooking oil*", 2, "Tbsp", "cooking oil", "", id="trailing footnote marker"),
         pytest.param("2 Tbsp cooking oil* ($0.10)", 2, "Tbsp", "cooking oil", "$0.10", id="footnote marker with price"),
         pytest.param("1 cup all-purpose flour**", 1, "Cups", "all-purpose flour", "", id="double footnote marker"),
+        pytest.param("potatoes, 1 cup", 0, "", "potatoes", "1 cup", id="unit is the last token"),
+        pytest.param("potatoes, 1 cup (cold)", 0, "", "potatoes, 1 cup", "cold", id="unit followed by parentheses"),
     ],
 )
 def test_brute_parser(
     unique_local_group_id: UUID4,
-    parsed_ingredient_data: tuple[list[IngredientFood], list[IngredientUnit]],  # required so database is populated
+    parsed_ingredient_data: tuple[
+        list[IngredientFoodOut], list[IngredientUnitOut]
+    ],  # required so database is populated
     input: str,
     quantity: int | float,
     unit: str,
@@ -144,7 +150,7 @@ def test_brute_parser_confidence(
     expect_food_match: bool,
     expected_avg: float,
     unique_local_group_id: UUID4,
-    parsed_ingredient_data: tuple[list[IngredientFood], list[IngredientUnit]],
+    parsed_ingredient_data: tuple[list[IngredientFoodOut], list[IngredientUnitOut]],
 ):
     input_str = f"1 {unit} {food}"
 
@@ -332,7 +338,9 @@ def test_parser_ingredient_match(
     expect_food_match: bool,
     expect_unit_match: bool,
     input: ParsedIngredient,
-    parsed_ingredient_data: tuple[list[IngredientFood], list[IngredientUnit]],  # required so database is populated
+    parsed_ingredient_data: tuple[
+        list[IngredientFoodOut], list[IngredientUnitOut]
+    ],  # required so database is populated
     unique_local_group_id: UUID4,
 ):
     with session_context() as session:
@@ -345,9 +353,9 @@ def test_parser_ingredient_match(
             assert parsed_ingredient.ingredient.food is None
 
         if expect_food_match:
-            assert isinstance(parsed_ingredient.ingredient.food, IngredientFood)
+            assert isinstance(parsed_ingredient.ingredient.food, IngredientFoodOut)
         elif parsed_ingredient.ingredient.food and parsed_ingredient.ingredient.food.name:
-            assert isinstance(parsed_ingredient.ingredient.food, CreateIngredientFood)
+            assert isinstance(parsed_ingredient.ingredient.food, IngredientFoodCreate)
         else:
             assert parsed_ingredient.ingredient.food is None
 
@@ -357,8 +365,42 @@ def test_parser_ingredient_match(
             assert parsed_ingredient.ingredient.unit is None
 
         if expect_unit_match:
-            assert isinstance(parsed_ingredient.ingredient.unit, IngredientUnit)
+            assert isinstance(parsed_ingredient.ingredient.unit, IngredientUnitOut)
         elif parsed_ingredient.ingredient.unit and parsed_ingredient.ingredient.unit.name:
-            assert isinstance(parsed_ingredient.ingredient.unit, CreateIngredientUnit)
+            assert isinstance(parsed_ingredient.ingredient.unit, IngredientUnitCreate)
         else:
             assert parsed_ingredient.ingredient.unit is None
+
+
+@pytest.mark.parametrize(
+    "input, quantity, unit, food, note",
+    [
+        ("250g brauner Zucker", 250, "g", "brauner Zucker", ""),
+        ("200g rote Linsen", 200, "g", "rote Linsen", ""),
+        ("2EL brauner Zucker, gestrichen", 2, "EL", "brauner Zucker", "gestrichen"),
+        ("1TL geräuchertes Paprikapulver", 1, "TL", "geräuchertes Paprikapulver", ""),
+        ("100g frische Petersilie (gewaschen)", 100, "g", "frische Petersilie", "gewaschen"),
+        ("2tbsp minced cilantro, leaves and stems", 2, "tbsp", "minced cilantro", "leaves and stems"),
+        ("1½EL brauner Zucker", 1.5, "EL", "brauner Zucker", ""),
+        ("100g Zucker", 100, "g", "Zucker", ""),
+        ("100g (Butter)", 100, "g", "(Butter)", ""),
+        ("200 g rote Linsen", 200, "g", "rote Linsen", ""),
+        ("2 EL brauner Zucker, gestrichen", 2, "EL", "brauner Zucker", "gestrichen"),
+        ("1 1/2 tsp garam masala", 1.5, "tsp", "garam masala", ""),
+        ("2 Tbsp cooking oil*", 2, "Tbsp", "cooking oil", ""),
+        ("2EL Petersilie, gehackt", 2, "EL", "Petersilie", "gehackt"),
+        ("200g Mehl gesiebt", 200, "g", "Mehl gesiebt", ""),
+        ("250g Butter, weich", 250, "g", "Butter", "weich"),
+        ("0,5l heiße Gemüsebrühe", 0.5, "l", "heiße Gemüsebrühe", ""),
+        ("2–3 EL Olivenöl", 2, "EL", "Olivenöl", "2–3"),
+        ("2-3 EL Olivenöl", 2, "EL", "Olivenöl", "2-3"),
+        ("2—3 EL Olivenöl", 2, "EL", "Olivenöl", "2—3"),
+    ],
+)
+def test_brute_parser_attached_unit(input: str, quantity: float, unit: str, food: str, note: str) -> None:
+    result = parse(input, Mock())
+
+    assert result.amount == quantity
+    assert result.unit == unit
+    assert result.food == food
+    assert result.note == note

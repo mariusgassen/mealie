@@ -3,13 +3,13 @@
         "name": "colher de chá",
         "plural_name": "colheres de chá",
         "description": "",
-        "abbreviation": "col. sopa"
+        "abbreviation": "col. chá"
     },
     "tablespoon": {
         "name": "colher de sopa",
         "plural_name": "colheres de sopa",
         "description": "",
-        "abbreviation": "col. de sopa"
+        "abbreviation": "col. sopa"
     },
     "cup": {
         "name": "xícara",
@@ -30,8 +30,8 @@
         "abbreviation": "pt"
     },
     "quart": {
-        "name": "litro",
-        "plural_name": "litros",
+        "name": "quarto de galão",
+        "plural_name": "quartos de galão",
         "description": "",
         "abbreviation": "l"
     },
@@ -48,10 +48,16 @@
         "abbreviation": "ml"
     },
     "centiliter": {
-        "name": "centiliter",
-        "plural_name": "centiliters",
+        "name": "centilitro",
+        "plural_name": "centilitros",
         "description": "",
         "abbreviation": "cl"
+    },
+    "deciliter": {
+        "name": "decilitro",
+        "plural_name": "decilitros",
+        "description": "",
+        "abbreviation": "dl"
     },
     "liter": {
         "name": "litro",
@@ -91,8 +97,8 @@
         "abbreviation": "mg"
     },
     "splash": {
-        "name": "salpico",
-        "plural_name": "salpicadas",
+        "name": "fio",
+        "plural_name": "fios",
         "description": "",
         "abbreviation": ""
     },
@@ -115,7 +121,7 @@
         "abbreviation": ""
     },
     "clove": {
-        "name": "cravo",
+        "name": "dente",
         "plural_name": "dentes",
         "description": "",
         "abbreviation": ""
@@ -127,8 +133,8 @@
         "abbreviation": ""
     },
     "bunch": {
-        "name": "punhado",
-        "plural_name": "punhados",
+        "name": "maço",
+        "plural_name": "maços",
         "description": "",
         "abbreviation": ""
     },
@@ -147,6 +153,30 @@
     "sprig": {
         "name": "ramo",
         "plural_name": "ramos",
+        "description": "",
+        "abbreviation": ""
+    },
+    "slice": {
+        "name": "fatia",
+        "plural_name": "fatias",
+        "description": "",
+        "abbreviation": ""
+    },
+    "stalk": {
+        "name": "talo",
+        "plural_name": "talos",
+        "description": "",
+        "abbreviation": ""
+    },
+    "sheet": {
+        "name": "folha",
+        "plural_name": "folhas",
+        "description": "",
+        "abbreviation": ""
+    },
+    "drop": {
+        "name": "gota",
+        "plural_name": "gotas",
         "description": "",
         "abbreviation": ""
     }

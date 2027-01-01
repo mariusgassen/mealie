@@ -10,23 +10,21 @@
       class="d-flex flex-wrap align-center"
       style="gap: 0 1rem"
     >
-      <v-number-input
+      <BaseNumberInput
         v-model="hours"
         :min="0"
         :max="MAX_HOURS"
-        :precision="0"
+        integer
         :suffix="durationUnitLabel('hour')"
         density="compact"
-        inset
         class="time-input"
       />
-      <v-number-input
+      <BaseNumberInput
         v-model="minutes"
         :min="0"
-        :precision="0"
+        integer
         :suffix="durationUnitLabel('minute')"
         density="compact"
-        inset
         class="time-input"
       />
       <!-- Shown after the structured time, e.g. "3 hours" + "plus overnight" -->

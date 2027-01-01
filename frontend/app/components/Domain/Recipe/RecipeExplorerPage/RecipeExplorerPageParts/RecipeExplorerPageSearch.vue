@@ -20,7 +20,10 @@
         />
       </div>
       <div class="search-row">
-        <RecipeExplorerPageSearchFilters />
+        <QueryFilterChips
+          v-model:fields="filterFields"
+          :field-defs="fieldDefs"
+        />
         <!-- Sort Options -->
         <v-menu
           offset-y
@@ -77,6 +80,7 @@
           </v-card>
         </v-menu>
 
+<<<<<<< HEAD
         <!-- Settings -->
         <v-menu
           offset-y
@@ -120,16 +124,17 @@
         v-if="!state.auto"
         class="search-button-container"
       >
+=======
+>>>>>>> upstream/mealie-next
         <v-btn
-          size="x-large"
-          color="primary"
-          type="submit"
-          block
+          size="small"
+          color="accent"
+          @click="reset"
         >
           <v-icon start>
-            {{ $globals.icons.search }}
+            {{ $globals.icons.refresh }}
           </v-icon>
-          {{ $t("search.search") }}
+          {{ $t("general.reset") }}
         </v-btn>
       </div>
     </form>
@@ -137,7 +142,7 @@
 </template>
 
 <script setup lang="ts">
-import RecipeExplorerPageSearchFilters from "./RecipeExplorerPageSearchFilters.vue";
+import QueryFilterChips from "~/components/Domain/QueryFilterChips.vue";
 import { useRecipeExplorerSearch, clearRecipeExplorerSearchState } from "~/composables/use-recipe-explorer-search";
 
 const emit = defineEmits<{
@@ -155,6 +160,8 @@ const groupSlug = computed(() => route.params.groupSlug as string || auth.user.v
 
 const {
   state,
+  fieldDefs,
+  filterFields,
   passedQueryWithSeed,
   search,
   reset,
@@ -279,10 +286,5 @@ async function setRandomOrderByWrapper() {
   /* lets the nowrap filter row scroll instead of widening the box */
   min-width: 0;
   max-width: 100%;
-}
-
-.search-button-container {
-  margin: 3rem auto 0 auto;
-  max-width: 500px;
 }
 </style>

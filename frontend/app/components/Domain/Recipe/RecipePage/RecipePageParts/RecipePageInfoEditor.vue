@@ -10,25 +10,35 @@
     <v-container class="ma-0 pa-0">
       <v-row>
         <v-col cols="3">
-          <v-number-input
+          <BaseNumberInput
             :model-value="recipe.recipeServings"
             :min="0"
-            :precision="null"
             density="compact"
             :label="$t('recipe.servings')"
+<<<<<<< HEAD
             control-variant="hidden"
             @update:model-value="recipe.recipeServings = $event"
+=======
+            variant="underlined"
+            hide-controls
+            @update:model-value="recipe.recipeServings = $event ?? 0"
+>>>>>>> upstream/mealie-next
           />
         </v-col>
         <v-col cols="3">
-          <v-number-input
+          <BaseNumberInput
             :model-value="recipe.recipeYieldQuantity"
             :min="0"
-            :precision="null"
             density="compact"
             :label="$t('recipe.yield')"
+<<<<<<< HEAD
             control-variant="hidden"
             @update:model-value="recipe.recipeYieldQuantity = $event"
+=======
+            variant="underlined"
+            hide-controls
+            @update:model-value="recipe.recipeYieldQuantity = $event ?? 0"
+>>>>>>> upstream/mealie-next
           />
         </v-col>
         <v-col cols="6">
@@ -69,8 +79,7 @@
 <script setup lang="ts">
 import RecipeTimeInput from "~/components/Domain/Recipe/RecipeTimeInput.vue";
 import { validators } from "~/composables/use-validators";
-import type { NoUndefinedField } from "~/lib/api/types/non-generated";
-import type { Recipe } from "~/lib/api/types/recipe";
+import type { RecipeOut } from "~/lib/api/types/recipe";
 
-const recipe = defineModel<NoUndefinedField<Recipe>>({ required: true });
+const recipe = defineModel<RecipeOut>({ required: true });
 </script>

@@ -54,6 +54,7 @@
         flat
         class="recipe-facts"
       >
+<<<<<<< HEAD
         <div
           v-if="recipe.recipeYieldQuantity || recipe.recipeYield"
           class="recipe-facts__item"
@@ -84,6 +85,78 @@
         >
           <RecipeLastMade :recipe="recipe" />
         </div>
+=======
+        <v-card-text style="max-width: 100%;">
+          <div class="d-flex flex-column align-center">
+            <v-card-title class="text-h5 font-weight-regular pa-0 text-wrap text-center opacity-80">
+              {{ recipe.name }}
+            </v-card-title>
+            <RecipeRating
+              :key="recipe.slug"
+              :model-value="recipe.rating"
+              :recipe-id="recipe.id"
+              :slug="recipe.slug"
+            />
+            <div
+              v-if="isOwnGroup && owner"
+              class="d-flex align-center mb-2"
+            >
+              <UserAvatar
+                :user-id="owner.id"
+                :tooltip="false"
+                size="32"
+                class="mr-2"
+              />
+              {{ owner.fullName }}
+            </div>
+          </div>
+          <v-divider class="my-2" />
+          <SafeMarkdown :source="recipe.description" class="my-3" />
+          <v-divider v-if="recipe.description" />
+          <v-container class="d-flex flex-row flex-wrap justify-center">
+            <div class="mx-6">
+              <v-row no-gutters>
+                <v-col
+                  v-if="recipe.recipeYieldQuantity || recipe.recipeYield"
+                  cols="12"
+                  class="d-flex flex-wrap justify-center"
+                >
+                  <RecipeYield
+                    :yield-quantity="recipe.recipeYieldQuantity"
+                    :yield-text="recipe.recipeYield"
+                    :scale="recipeScale"
+                    class="mb-4"
+                  />
+                </v-col>
+              </v-row>
+              <v-row no-gutters>
+                <v-col
+                  cols="12"
+                  class="d-flex flex-wrap justify-center"
+                >
+                  <RecipeLastMade
+                    v-if="isOwnGroup"
+                    :recipe="recipe"
+                    class="mb-4"
+                  />
+                </v-col>
+              </v-row>
+            </div>
+            <div v-if="hasTime" class="mx-6">
+              <RecipeTimeCard
+                container-class="d-flex flex-wrap justify-center"
+                :prep-time="recipe.prepTime"
+                :total-time="recipe.totalTime"
+                :perform-time="recipe.performTime"
+                :prep-time-seconds="recipe.prepTimeSeconds"
+                :total-time-seconds="recipe.totalTimeSeconds"
+                :perform-time-seconds="recipe.performTimeSeconds"
+                class="mb-4"
+              />
+            </div>
+          </v-container>
+        </v-card-text>
+>>>>>>> upstream/mealie-next
       </v-card>
 
       <v-btn
@@ -112,12 +185,11 @@ import RecipePageInfoCardImage from "~/components/Domain/Recipe/RecipePage/Recip
 import { usePageState } from "~/composables/recipe-page/shared-state";
 import UserAvatar from "~/components/Domain/User/UserAvatar.vue";
 import { useUserStore } from "~/composables/store/use-user-store";
-import type { Recipe } from "~/lib/api/types/recipe";
+import type { RecipeOut } from "~/lib/api/types/recipe";
 import type { UserSummary } from "~/lib/api/types/user";
-import type { NoUndefinedField } from "~/lib/api/types/non-generated";
 
 interface Props {
-  recipe: NoUndefinedField<Recipe>;
+  recipe: RecipeOut;
   recipeScale?: number;
   // kept for API compatibility; the hero layout no longer depends on it
   landscape?: boolean;
