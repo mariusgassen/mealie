@@ -169,7 +169,9 @@ async def test_spa_serve_recipe_with_meta(unique_user: TestUser, use_public_user
         user.group_slug, recipe.slug, user=None if use_public_user else user, session=unique_user.repos.session
     )
     assert response.status_code == 200
-    assert "https://schema.org" in response.body.decode()
+    script = BeautifulSoup(response.body, "lxml").find("script", type="application/ld+json")
+    assert script is not None
+    assert json.loads(script.text)["@context"] == "https://schema.org"
 
 
 @pytest.mark.parametrize("use_public_user", [True, False])
@@ -281,7 +283,9 @@ async def test_spa_service_shared_recipe_with_meta(
 
     response = await spa.serve_shared_recipe_with_meta(group.slug, token.id, session=unique_user.repos.session)
     assert response.status_code == 200
-    assert "https://schema.org" in response.body.decode()
+    script = BeautifulSoup(response.body, "lxml").find("script", type="application/ld+json")
+    assert script is not None
+    assert json.loads(script.text)["@context"] == "https://schema.org"
 
 
 @pytest.mark.asyncio

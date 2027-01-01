@@ -53,8 +53,7 @@ def test_allowed_iframe_hosts_defaults(monkeypatch):
     app_settings = get_app_settings()
 
     # Secure defaults are always present and never empty (empty would disable iframe embeds).
-    assert "youtube.com" in app_settings.allowed_iframe_hosts
-    assert "vimeo.com" in app_settings.allowed_iframe_hosts
+    assert {"youtube.com", "vimeo.com"} <= set(app_settings.allowed_iframe_hosts)
 
 
 def test_allowed_iframe_hosts_extends_defaults(monkeypatch):
@@ -64,9 +63,7 @@ def test_allowed_iframe_hosts_extends_defaults(monkeypatch):
 
     hosts = app_settings.allowed_iframe_hosts
     # Configured hosts are normalized, blanks dropped, and defaults retained.
-    assert "example.com" in hosts
-    assert "trusted.tld" in hosts
-    assert "youtube.com" in hosts
+    assert {"example.com", "trusted.tld", "youtube.com"} <= set(hosts)
     assert "" not in hosts
     # No duplicates.
     assert len(hosts) == len(set(hosts))

@@ -107,12 +107,12 @@ def get_secrets_dir() -> str | None:
 
     # Check that the secrets directory exists.
     if not os.path.exists(secrets_dir):
-        logger.warning(f"Secrets directory '{secrets_dir}' does not exist")
+        logger.warning("Secrets directory '/run/secrets' does not exist")
         return None
 
     # Likewise, check we have permission to read from the secrets directory.
     if not os.access(secrets_dir, os.R_OK):
-        logger.warning(f"Secrets directory '{secrets_dir}' cannot be read from. Check permissions")
+        logger.warning("Secrets directory '/run/secrets' cannot be read from. Check permissions")
         return None
 
     # The secrets directory exists and can be accessed.
