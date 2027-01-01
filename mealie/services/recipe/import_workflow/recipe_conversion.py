@@ -7,7 +7,7 @@ from mealie.schema.openai.recipe import (
     OpenAIRecipeInstruction,
     OpenAIRecipeNotes,
 )
-from mealie.schema.recipe.recipe import Recipe, create_recipe_slug
+from mealie.schema.recipe.recipe import RecipeDraft, create_recipe_slug
 from mealie.schema.recipe.recipe_ingredient import RecipeIngredient
 from mealie.schema.recipe.recipe_notes import RecipeNote
 from mealie.schema.recipe.recipe_nutrition import Nutrition
@@ -52,7 +52,7 @@ def convert_nutrition(openai_recipe: OpenAIRecipe) -> Nutrition | None:
     return Nutrition(**cleaned) if cleaned else None
 
 
-def to_recipe(ctx: WorkflowContext, openai_recipe: OpenAIRecipe) -> Recipe:
+def to_recipe(ctx: WorkflowContext, openai_recipe: OpenAIRecipe) -> RecipeDraft:
     """
     Turns a provider's recipe into a draft recipe.
 
@@ -70,7 +70,7 @@ def to_recipe(ctx: WorkflowContext, openai_recipe: OpenAIRecipe) -> Recipe:
         else {}
     )
 
-    return Recipe(
+    return RecipeDraft(
         **owner,
         name=name,
         slug=slug,
@@ -97,7 +97,7 @@ def to_recipe(ctx: WorkflowContext, openai_recipe: OpenAIRecipe) -> Recipe:
     )
 
 
-def to_openai_recipe(recipe: Recipe) -> OpenAIRecipe:
+def to_openai_recipe(recipe: RecipeDraft) -> OpenAIRecipe:
     """
     Puts a draft recipe back into the provider's own schema.
 

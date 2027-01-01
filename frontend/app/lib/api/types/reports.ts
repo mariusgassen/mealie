@@ -24,26 +24,29 @@ export interface ReportEntryCreate {
 }
 export interface ReportEntryOut {
   reportId: string;
-  timestamp?: string;
-  success?: boolean;
+  timestamp: string;
+  success: boolean;
   message: string;
-  exception?: string;
+  exception: string;
   id: string;
 }
 export interface ReportOut {
-  timestamp?: string;
+  timestamp: string;
   category: ReportCategory;
   groupId: string;
   name: string;
-  status?: ReportSummaryStatus;
+  status: ReportSummaryStatus;
   id: string;
-  entries?: ReportEntryOut[];
+  entries: ReportEntryOut[];
 }
 export interface ReportSummary {
-  timestamp?: string;
+  timestamp: string;
   category: ReportCategory;
   groupId: string;
   name: string;
-  status?: ReportSummaryStatus;
+  status: ReportSummaryStatus;
   id: string;
+}
+export interface MealieOutModel {
+  [k: string]: never;
 }

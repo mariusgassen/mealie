@@ -15,7 +15,7 @@ export interface MultiPurposeLabelMerge {
 }
 export interface MultiPurposeLabelOut {
   name: string;
-  color?: string;
+  color: string;
   groupId: string;
   id: string;
 }
@@ -26,7 +26,7 @@ export interface MultiPurposeLabelSave {
 }
 export interface MultiPurposeLabelSummary {
   name: string;
-  color?: string;
+  color: string;
   groupId: string;
   id: string;
 }
@@ -35,4 +35,7 @@ export interface MultiPurposeLabelUpdate {
   color?: string;
   groupId: string;
   id: string;
+}
+export interface MealieOutModel {
+  [k: string]: never;
 }

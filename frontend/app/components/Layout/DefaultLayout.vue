@@ -7,7 +7,8 @@
       <v-btn
         v-if="display.mdAndUp.value"
         icon
-        @click.stop="sidebar = !sidebar"
+        :aria-label="$t('general.menu')"
+        @click.stop="toggleSidebar"
       >
         <v-icon> {{ $globals.icons.menu }}</v-icon>
       </v-btn>
@@ -78,7 +79,7 @@ import type { SideBarLink } from "~/types/application-types";
 import { useGroupSelf } from "~/composables/use-groups";
 import { useCookbookPreferences } from "~/composables/use-users/preferences";
 import { useCookbookStore, usePublicCookbookStore } from "~/composables/store/use-cookbook-store";
-import type { ReadCookBook } from "~/lib/api/types/cookbook";
+import type { CookBookOut } from "~/lib/api/types/cookbook";
 
 const i18n = useI18n();
 const { $globals } = useNuxtApp();
@@ -114,12 +115,9 @@ const cookbooks = computed(() => {
 
 const showAIImport = computed(() => group.value?.aiProviderSettings?.aiEnabled);
 
-const sidebar = ref<boolean>(false);
-onMounted(() => {
-  sidebar.value = display.lgAndUp.value;
-});
+const { sidebar, toggleSidebar } = useSidebarState();
 
-function cookbookAsLink(cookbook: ReadCookBook): SideBarLink {
+function cookbookAsLink(cookbook: CookBookOut): SideBarLink {
   return {
     key: cookbook.slug || "",
     icon: $globals.icons.pages,
@@ -143,7 +141,7 @@ const cookbookLinks = computed<SideBarLink[]>(() => {
     const householdName = cookbook.household?.name || "";
     (acc[householdName] ||= []).push(cookbook);
     return acc;
-  }, {} as Record<string, ReadCookBook[]>);
+  }, {} as Record<string, CookBookOut[]>);
 
   Object.entries(cookbooksByHousehold).forEach(([householdName, cookbooks]) => {
     if (!cookbooks.length) {

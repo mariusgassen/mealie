@@ -1,10 +1,11 @@
 ###############################################
 # Frontend Build
 ###############################################
-FROM node:24@sha256:e7add2a490bb17d97b485b8641bd88455fff7839ade0f5eba493c3508124d413 \
+FROM node:26@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21 \
     AS frontend-builder
 
-RUN npm install --global pnpm@11
+# renovate: datasource=npm depName=pnpm
+RUN npm install --global pnpm@12.31.0
 
 WORKDIR /frontend
 
@@ -51,7 +52,8 @@ RUN apt-get update \
     curl \
     && rm -rf /var/lib/apt/lists/*
 
-RUN pip install uv
+# renovate: datasource=pypi depName=uv
+RUN pip install uv==0.14.0
 
 # Install from the committed lockfile; never re-resolve. The rolling
 # `exclude-newer` cooling window (pyproject [tool.uv]) would otherwise make
@@ -83,7 +85,7 @@ RUN uv export --no-dev --no-editable --no-emit-project --extra pgsql --format re
 
 ###############################################
 # Package Container
-# Only role is to hold the packages, or be overriden by a --build-context flag.
+# Only role is to hold the packages, or be overridden by a --build-context flag.
 ###############################################
 FROM scratch AS packages
 COPY --from=backend-builder /mealie/dist /
@@ -138,6 +140,8 @@ RUN apt-get update \
     iproute2 \
     libldap-common \
     libldap2 \
+    # JavaScript runtime for yt-dlp
+    quickjs \
     unzip \
     && rm -rf /var/lib/apt/lists/*
 
@@ -146,11 +150,6 @@ RUN mkdir -p /run/secrets
 
 # Copy venv into image. It contains a fully-installed mealie backend and frontend.
 COPY --from=venv-builder $VENV_PATH $VENV_PATH
-
-# install nltk data for the ingredient parser
-ENV NLTK_DATA="/nltk_data/"
-COPY ./docker/setup_nltk_data.sh $MEALIE_HOME/setup_nltk_data.sh
-RUN chmod +x $MEALIE_HOME/setup_nltk_data.sh && $MEALIE_HOME/setup_nltk_data.sh
 
 VOLUME [ "$MEALIE_HOME/data/" ]
 ENV APP_PORT=9000

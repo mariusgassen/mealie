@@ -4,21 +4,21 @@
       <v-card-title class="pt-2 pb-0">
         {{ $t("recipe.nutrition") }}
       </v-card-title>
+      <v-card-subtitle class="pb-1">
+        {{ $t("recipe.per-serving") }}
+      </v-card-subtitle>
       <v-divider class="mx-2 my-1" />
       <v-card-text v-if="edit">
         <div
           v-for="(item, key, index) in modelValue"
           :key="index"
         >
-          <v-number-input
+          <BaseNumberInput
             :model-value="parseNutritionValue(modelValue[key])"
             :label="labels[key].label"
             :suffix="labels[key].suffix"
             density="compact"
-            autocomplete="off"
             variant="underlined"
-            inset
-            :precision="null"
             :min="0"
             @update:model-value="updateValue(key, $event)"
           />

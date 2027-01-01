@@ -9,6 +9,7 @@ import os
 import shutil
 import wave
 from abc import ABC, abstractmethod
+from collections.abc import Sequence
 from functools import cached_property
 from pathlib import Path
 from textwrap import dedent
@@ -144,7 +145,8 @@ class OpenAIService(BaseService):
 
     def __init__(self, repos: AllRepositories) -> None:
         self.repos = repos
-        self.provider_settings = repos.group_ai_provider_settings.get_one(repos.group_id)
+        group_id = repos.scoped_group_id
+        self.provider_settings = repos.group_ai_provider_settings.get_one(group_id) if group_id else None
 
         # Load providers
         self.default_provider = (
@@ -288,7 +290,7 @@ class OpenAIService(BaseService):
             wav.writeframes(b"\x00\x00" * int(sample_rate * seconds))
         return buffer.getvalue()
 
-    def _get_provider(self, attachments: list[OpenAIAttachment] | None = None) -> AIProviderOut:
+    def _get_provider(self, attachments: Sequence[OpenAIAttachment] | None = None) -> AIProviderOut:
         """Select the appropriate provider based on attachment types, falling back to the default."""
         has_image = any(isinstance(a, OpenAIImageBase) for a in (attachments or []))
         has_audio = any(isinstance(a, OpenAILocalAudio) for a in (attachments or []))
@@ -479,27 +481,28 @@ class OpenAIService(BaseService):
         return "\n".join(content_parts)
 
     async def _get_raw_response(
-        self, prompt: str, content: list[dict], response_schema: type[T], provider: AIProviderOut
+        self,
+        prompt: str,
+        content: list[dict],
+        response_schema: type[T],
+        provider: AIProviderOut,
+        *,
+        use_system_message: bool = True,
     ) -> T | None:
         import openai
         from openai.types.chat import ChatCompletion
 
         client = self.get_client(provider)
+        messages: list[dict] = []
+        if use_system_message:
+            messages.append({"role": "system", "content": prompt})
+        messages.append({"role": "user", "content": content})
         # parse() builds the same response_format payload create() would send, but its
         # client-side validation runs as a post_parser that the raw-response path never
         # triggers, so we read the body ourselves and let parse_openai_response() below
         # do the parsing (e.g. of markdown-fenced JSON the SDK would otherwise discard).
         async with client.chat.completions.with_streaming_response.parse(
-            messages=[
-                {
-                    "role": "system",
-                    "content": prompt,
-                },
-                {
-                    "role": "user",
-                    "content": content,
-                },
-            ],
+            messages=messages,
             model=provider.model,
             response_format=response_schema,
         ) as response:
@@ -509,6 +512,22 @@ class OpenAIService(BaseService):
         # the SDK model rejects (e.g. Groq's "on_demand"), which would fail the whole response.
         if isinstance(data, dict):
             data.pop("service_tier", None)
+            # Some providers add a reason to the content filter value (e.g. Gemini's
+            # "content_filter: RECITATION"), which the SDK model rejects.
+            for choice in data.get("choices") or []:
+                finish_reason = choice.get("finish_reason") if isinstance(choice, dict) else None
+                if isinstance(finish_reason, str) and finish_reason.startswith("content_filter"):
+                    choice["finish_reason"] = "content_filter"
+            # Reasoning models such as Mistral Large 4 send the content as a list of "thinking"
+            # and "text" chunks, which the SDK model rejects. Keep only the text.
+            for choice in data.get("choices") or []:
+                message = choice.get("message") if isinstance(choice, dict) else None
+                if isinstance(message, dict) and isinstance(message.get("content"), list):
+                    message["content"] = "".join(
+                        part.get("text") or ""
+                        for part in message["content"]
+                        if isinstance(part, dict) and part.get("type") == "text"
+                    )
         completion = ChatCompletion.model_validate(data)
 
         for choice in completion.choices:
@@ -529,8 +548,9 @@ class OpenAIService(BaseService):
         message: str,
         *,
         response_schema: type[T],
-        attachments: list[OpenAIAttachment] | None = None,
+        attachments: Sequence[OpenAIAttachment] | None = None,
         provider: AIProviderOut | None = None,
+        use_system_message: bool = True,
     ) -> T | None:
         """Send data to OpenAI and return the response message content"""
         import openai
@@ -552,11 +572,15 @@ class OpenAIService(BaseService):
         try:
             provider = provider or self._get_provider(attachments)
             model = provider.model
+            if not use_system_message:
+                message = f"{prompt}\n\n{message}"
             user_messages: list[dict] = [{"type": "text", "text": message}]
             for attachment in attachments or []:
                 user_messages.append(attachment.build_message())
 
-            response = await self._get_raw_response(prompt, user_messages, response_schema, provider)
+            response = await self._get_raw_response(
+                prompt, user_messages, response_schema, provider, use_system_message=use_system_message
+            )
             log_request()
             return response
         except openai.RateLimitError as e:
@@ -601,6 +625,7 @@ class OpenAIService(BaseService):
             "Attached is the audio data.",
             response_schema=OpenAIText,
             attachments=[audio_attachment],
+            use_system_message=False,
         )
 
         return response.text if response else None

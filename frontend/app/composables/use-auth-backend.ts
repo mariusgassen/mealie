@@ -48,7 +48,7 @@ export function resetAuth() {
 }
 
 export const useAuthBackend = function (): AuthState {
-  const { $axios } = useNuxtApp();
+  const { $axios, $i18n } = useNuxtApp();
   const router = useRouter();
 
   const runtimeConfig = useRuntimeConfig();
@@ -127,6 +127,11 @@ export const useAuthBackend = function (): AuthState {
       const { data } = await $axios.get<UserOut>("/api/users/self");
       authUser.value = data;
       authStatus.value = "authenticated";
+
+      // the locale saved on the user wins over this browser's, so it follows them everywhere
+      if (data.locale && data.locale !== $i18n.locale.value) {
+        await $i18n.setLocale(data.locale as typeof $i18n.locale.value);
+      }
     }
     catch (error: any) {
       console.error("Failed to fetch user session:", error);
@@ -155,8 +160,11 @@ export const useAuthBackend = function (): AuthState {
   }
 
   async function signOut(callbackUrl: string = ""): Promise<void> {
+    // Set when the session came from an identity provider whose own session should end too
+    let redirectUrl: string | null = null;
     try {
-      await $axios.post("/api/auth/logout");
+      const { data } = await $axios.post<{ redirect_url?: string | null }>("/api/auth/logout");
+      redirectUrl = data.redirect_url ?? null;
     }
     catch (error) {
       // Continue with logout even if API call fails
@@ -175,7 +183,12 @@ export const useAuthBackend = function (): AuthState {
       // Clear Nuxt's useAsyncData cache
       clearNuxtData();
 
-      await router.push(callbackUrl || "/login");
+      if (redirectUrl) {
+        await navigateTo(redirectUrl, { external: true });
+      }
+      else {
+        await router.push(callbackUrl || "/login");
+      }
     }
   }
 

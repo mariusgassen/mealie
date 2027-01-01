@@ -112,12 +112,11 @@ import RecipePageInfoCardImage from "~/components/Domain/Recipe/RecipePage/Recip
 import { usePageState } from "~/composables/recipe-page/shared-state";
 import UserAvatar from "~/components/Domain/User/UserAvatar.vue";
 import { useUserStore } from "~/composables/store/use-user-store";
-import type { Recipe } from "~/lib/api/types/recipe";
+import type { RecipeOut } from "~/lib/api/types/recipe";
 import type { UserSummary } from "~/lib/api/types/user";
-import type { NoUndefinedField } from "~/lib/api/types/non-generated";
 
 interface Props {
-  recipe: NoUndefinedField<Recipe>;
+  recipe: RecipeOut;
   recipeScale?: number;
   // kept for API compatibility; the hero layout no longer depends on it
   landscape?: boolean;

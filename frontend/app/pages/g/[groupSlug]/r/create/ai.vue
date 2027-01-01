@@ -79,13 +79,18 @@
         </template>
 
         <template v-if="has('images')">
-          <div v-if="imagesEnabled" class="mb-4">
-            <RecipeImportImages v-model="uploadedImages" :disabled="state.loading" />
-          </div>
+          <RecipeImportImages
+            v-model="uploadedImages"
+            v-model:documents="documentFiles"
+            :images-enabled="imagesEnabled"
+            :disabled="state.loading"
+            class="mb-4"
+          />
           <v-alert
-            v-else
+            v-if="!imagesEnabled"
             type="info"
             variant="tonal"
+            class="mb-4"
           >
             {{ $t('recipe.import-with-ai-image-provider-required') }}
           </v-alert>
@@ -260,6 +265,7 @@ const domUrlForm = ref<VForm | null>(null);
 const recipeUrl = ref<string | null>(null);
 const newRecipeData = ref<string | object | null>(null);
 const uploadedImages = ref<(Blob | File)[]>([]);
+const documentFiles = ref<File[]>([]);
 const createStatus = ref<string | null>(null);
 
 const {
@@ -292,8 +298,9 @@ const contentAsString = computed(() => {
 const activeUrl = computed(() => (has("url") ? recipeUrl.value : null));
 const activeContent = computed(() => (has("text") || has("json") ? contentAsString.value : null));
 const activeImages = computed(() => (has("images") ? uploadedImages.value : []));
+const activeDocuments = computed(() => (has("images") ? documentFiles.value : []));
 
-const hasSource = computed(() => !!(activeUrl.value || activeContent.value || activeImages.value.length));
+const hasSource = computed(() => !!(activeUrl.value || activeContent.value || activeImages.value.length || activeDocuments.value.length));
 
 function handleIsEditJson() {
   if (state.isEditJSON) {
@@ -356,6 +363,7 @@ async function createRecipe() {
       content: activeContent.value,
       url: activeUrl.value,
       images: activeImages.value,
+      documents: activeDocuments.value,
       translateLanguage: translateRecipe.value ? i18n.locale.value : null,
       createNewOrganizers: createNewOrganizers.value,
       includeTranscription: includeTranscription.value,

@@ -16,11 +16,11 @@ from mealie.core.root_logger import get_logger
 from mealie.lang.providers import Translator
 from mealie.schema.recipe import RecipeIngredient
 from mealie.schema.recipe.recipe_ingredient import (
-    CreateIngredientFood,
-    CreateIngredientUnit,
     IngredientConfidence,
-    IngredientFood,
-    IngredientUnit,
+    IngredientFoodCreate,
+    IngredientFoodOut,
+    IngredientUnitCreate,
+    IngredientUnitOut,
     ParsedIngredient,
     RecipeIngredientSubstitution,
     RegisteredParser,
@@ -28,7 +28,7 @@ from mealie.schema.recipe.recipe_ingredient import (
 
 from . import brute
 from ._base import ABCIngredientParser
-from .parser_utils import extract_quantity_from_string
+from .parser_utils import extract_quantity_from_string, normalize_decimal_comma
 
 logger = get_logger(__name__)
 
@@ -45,8 +45,8 @@ class BruteForceParser(ABCIngredientParser):
             input=ingredient_string,
             ingredient=RecipeIngredient(
                 original_text=ingredient_string,
-                unit=CreateIngredientUnit(name=bfi.unit),
-                food=CreateIngredientFood(name=bfi.food),
+                unit=IngredientUnitCreate(name=bfi.unit),
+                food=IngredientFoodCreate(name=bfi.food),
                 quantity=bfi.amount,
                 note=bfi.note,
             ),
@@ -60,8 +60,8 @@ class BruteForceParser(ABCIngredientParser):
         unit_obj = matched_ingredient.ingredient.unit
         food_obj = matched_ingredient.ingredient.food
 
-        unit_conf = 1 if bfi.unit is None or isinstance(unit_obj, IngredientUnit) else 0
-        food_conf = 1 if bfi.food is None or isinstance(food_obj, IngredientFood) else 0
+        unit_conf = 1 if bfi.unit is None or isinstance(unit_obj, IngredientUnitOut) else 0
+        food_conf = 1 if bfi.food is None or isinstance(food_obj, IngredientFoodOut) else 0
 
         avg_conf = (qty_conf + unit_conf + food_conf + note_conf) / 4
 
@@ -156,6 +156,11 @@ class NLPParser(ABCIngredientParser):
             note_parts.append(ingredient.purpose.text)
             confidences.append(ingredient.purpose.confidence)
 
+        # extra amounts go into the note too, so their confidence counts toward it;
+        # without this, a note of only extra amounts ("(30 ml)") scores 0
+        if extra_amounts:
+            confidences.extend(amount.confidence for amount in extra_amounts)
+
         # average confidence among all note parts
         confidence = sum(confidences) / len(confidences) if confidences else 0
 
@@ -218,6 +223,11 @@ class NLPParser(ABCIngredientParser):
                     part.extra_amounts = list(amount.amounts[1:])
                     amount = amount.amounts[0]
 
+                # the quantity holds only the lower value of a range, so the primary ingredient
+                # keeps the full range text in its note
+                if not ing_parts and amount.RANGE and amount.quantity_max != amount.quantity:
+                    part.extra_amounts.insert(0, amount)
+
                 part.qty, part.qty_conf = self._extract_quantity(amount)
                 part.unit, part.unit_conf = self._extract_unit(amount)
 
@@ -262,8 +272,8 @@ class NLPParser(ABCIngredientParser):
             recipe_ingredients.append(
                 RecipeIngredient(
                     quantity=part.qty,
-                    unit=CreateIngredientUnit(name=part.unit) if part.unit else None,
-                    food=CreateIngredientFood(name=part.food) if part.food else None,
+                    unit=IngredientUnitCreate(name=part.unit) if part.unit else None,
+                    food=IngredientFoodCreate(name=part.food) if part.food else None,
                     note=ing_note,
                 )
             )
@@ -302,7 +312,8 @@ class NLPParser(ABCIngredientParser):
                 plural_abbr = ingredient_unit.plural_abbreviation or ingredient_unit.abbreviation
                 database_units[plural_abbr] = ingredient_unit.abbreviation
 
-        parsed_ingredient = parse_ingredient(ingredient_string, custom_units=database_units)
+        parsed_ingredient = parse_ingredient(normalize_decimal_comma(ingredient_string), custom_units=database_units)
+        parsed_ingredient.sentence = ingredient_string
         return self._convert_ingredient(parsed_ingredient)
 
     async def parse(self, ingredients: list[str]) -> list[ParsedIngredient]:

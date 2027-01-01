@@ -5,7 +5,7 @@ from functools import cache
 from mealie.core.root_logger import get_logger
 from mealie.lang.locale_config import LOCALE_CONFIG
 from mealie.schema.openai.recipe import OpenAIRecipe
-from mealie.schema.recipe.recipe import Recipe
+from mealie.schema.recipe.recipe import RecipeDraft
 from mealie.services.scraper import cleaner
 
 from ..base import WorkflowStep
@@ -95,7 +95,7 @@ class TranslateRecipeStep(WorkflowStep):
 
         return language.strip().lower() != (source_language or "").strip().lower()
 
-    def _build_message(self, ctx: WorkflowContext, recipe: Recipe) -> str:
+    def _build_message(self, ctx: WorkflowContext, recipe: RecipeDraft) -> str:
         translatable = to_openai_recipe(recipe)
 
         return "\n\n".join(

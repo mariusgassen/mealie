@@ -116,11 +116,13 @@ def download_audio(url: str, temp_path: Path) -> Path:
     output_template = temp_path / "mealie"  # No extension here
 
     ydl_opts = {
-        "format": "bestaudio/best",
+        "format": "worst[vcodec!=none][acodec!=none]/bestaudio/best",
         "outtmpl": str(output_template) + ".%(ext)s",
         "quiet": True,
         "skip_download": False,
         "ignoreerrors": True,
+        # yt-dlp only enables Deno by default; the Docker image ships QuickJS
+        "js_runtimes": {"deno": {}, "quickjs": {}},
         "postprocessors": [
             {
                 "key": "FFmpegExtractAudio",

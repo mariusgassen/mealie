@@ -1,0 +1,76 @@
+---
+name-template: "v$RESOLVED_VERSION"
+tag-template: "v$RESOLVED_VERSION"
+change-template: "- $CHANGE_TITLE @$CHANGE_AUTHOR ($CHANGE_REFERENCE)"
+sort-direction: ascending
+
+categories:
+  - title: "🚨 Breaking changes"
+    semver-increment: major
+    when:
+      labels:
+        - "breaking-change"
+        - "major"
+  - title: "✨ New features"
+    semver-increment: minor
+    when:
+      labels:
+        - "feature"
+        - "minor"
+  - title: "🐛 Bug fixes"
+    when:
+      label: "bugfix"
+  - title: "🧰 Maintenance"
+    collapse-after: 3
+    when:
+      labels:
+        - "ci"
+        - "chore"
+        - "l10n"
+  - title: "📚 Documentation"
+    when:
+      label: "documentation"
+  - title: "🔨 Internal development"
+    when:
+      label: "dev"
+  - title: "⬆️ Dependency updates"
+    collapse-after: 3
+    when:
+      label: "dependencies"
+  - type: version-resolver
+    semver-increment: patch
+
+template: |
+  # 🍴🍴🍴🍴🍴🍴
+
+  ## 🎉 Highlights
+
+  - Highlight 1
+
+  - Highlight 2
+
+  $CHANGES
+
+  ## 🙏 New Contributors
+
+  !!! Need to source this from GitHub's auto generated release notes !!!
+
+  # 🍴🍴🍴🍴🍴🍴
+
+# the deps and l10n scopes are left out because those PRs already have their own labels
+autolabeler:
+  - label: 'feature'
+    title:
+      - '/^\s*feat(\([^)]+\))?!?:/i'
+  - label: 'bugfix'
+    title:
+      - '/^\s*fix(\((?!deps\))[^)]+\))?!?:/i'
+  - label: 'documentation'
+    title:
+      - '/^\s*docs(\([^)]+\))?!?:/i'
+  - label: 'chore'
+    title:
+      - '/^\s*chore(\((?!(?:deps|l10n)\))[^)]+\))?!?:/i'
+  - label: 'dev'
+    title:
+      - '/^\s*dev(\([^)]+\))?!?:/i'

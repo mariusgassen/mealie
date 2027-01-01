@@ -11,14 +11,15 @@ from text_unidecode import unidecode
 from mealie.db.db_setup import session_context
 from mealie.lang.providers import get_locale_provider
 from mealie.schema.recipe.recipe_ingredient import (
-    CreateIngredientFood,
-    CreateIngredientUnit,
-    IngredientFood,
-    IngredientUnit,
+    IngredientFoodCreate,
+    IngredientFoodOut,
+    IngredientUnitCreate,
+    IngredientUnitOut,
     RecipeIngredient,
 )
 from mealie.services.parser_services import RegisteredParser, get_parser
 from mealie.services.parser_services.ingredient_parser import NLPParser
+from mealie.services.parser_services.parser_utils import normalize_decimal_comma
 
 
 @dataclass
@@ -130,7 +131,9 @@ async def test_nlp_parser_keeps_all_text(unique_local_group_id: UUID4, source_st
 
 def test_nlp_parser_converts_extra_ingredients(
     unique_local_group_id: UUID4,
-    parsed_ingredient_data: tuple[list[IngredientFood], list[IngredientUnit]],  # required so database is populated
+    parsed_ingredient_data: tuple[
+        list[IngredientFoodOut], list[IngredientUnitOut]
+    ],  # required so database is populated
 ):
     """
     An alternative naming a known food becomes a food substitution; anything else keeps its text,
@@ -144,12 +147,12 @@ def test_nlp_parser_converts_extra_ingredients(
 
         substitutions = parser._convert_extra_ingredients(
             [
-                RecipeIngredient(food=CreateIngredientFood(name="onion")),
-                RecipeIngredient(food=CreateIngredientFood(name="unobtainium extract")),
+                RecipeIngredient(food=IngredientFoodCreate(name="onion")),
+                RecipeIngredient(food=IngredientFoodCreate(name="unobtainium extract")),
                 RecipeIngredient(
                     quantity=2,
-                    unit=CreateIngredientUnit(name="cups"),
-                    food=CreateIngredientFood(name="onion"),
+                    unit=IngredientUnitCreate(name="cups"),
+                    food=IngredientFoodCreate(name="onion"),
                 ),
             ]
         )
@@ -193,3 +196,90 @@ async def test_nlp_parser_unnamed_amounts_are_not_substitutions(
     note = ing.note or ""
     for amount_text in expected_extra_amounts:
         assert amount_text.replace(" ", "") in note.replace(" ", ""), f"'{amount_text}' missing from note '{note}'"
+
+
+@pytest.mark.parametrize(
+    "source_str",
+    [
+        "2 tbsp apple cider vinegar (30ml)",
+        "2 cups water (480ml)",
+    ],
+)
+@pytest.mark.asyncio
+async def test_nlp_parser_extra_amount_note_confidence(unique_local_group_id: UUID4, source_str: str):
+    """A note that holds only extra amounts must not score 0 and drag the average down."""
+
+    with session_context() as session:
+        parser = get_parser(RegisteredParser.nlp, unique_local_group_id, session, get_locale_provider())
+        parsed = await parser.parse_one(source_str)
+
+    assert parsed.ingredient.note
+    assert parsed.confidence.comment is not None and parsed.confidence.comment > 0.85
+    assert parsed.confidence.average is not None and parsed.confidence.average > 0.85
+
+
+@pytest.mark.parametrize(
+    "input, expected",
+    [
+        ("1,5 kg Äpfel", "1.5 kg Äpfel"),
+        ("0,25 l Milch", "0.25 l Milch"),
+        ("0,5 TL Kreuzkümmel", "0.5 TL Kreuzkümmel"),
+        ("1,5-2 kg Mehl", "1.5-2 kg Mehl"),
+        ("1,5kg Äpfel", "1.5kg Äpfel"),
+        ("1,000 g flour", "1,000 g flour"),
+        ("1,250,000 g flour", "1,250,000 g flour"),
+        ("1.5 kg apples", "1.5 kg apples"),
+        ("2 eggs, 3 tbsp sugar", "2 eggs, 3 tbsp sugar"),
+        ("sugar,2 tbsp", "sugar,2 tbsp"),
+        ("A1,5 sauce", "A1,5 sauce"),
+    ],
+)
+def test_normalize_decimal_comma(input: str, expected: str) -> None:
+    assert normalize_decimal_comma(input) == expected
+
+
+@pytest.mark.parametrize(
+    "source_str, quantity, food",
+    [
+        ("1,5 kg Äpfel", 1.5, "Äpfel"),
+        ("0,25 l Milch", 0.25, "Milch"),
+        ("1.5 kg apples", 1.5, "apples"),
+    ],
+)
+def test_nlp_parser_decimal_comma(unique_local_group_id: UUID4, source_str: str, quantity: float, food: str) -> None:
+    with session_context() as session:
+        parser = get_parser(RegisteredParser.nlp, unique_local_group_id, session, get_locale_provider())
+        parsed = asyncio.run(parser.parse_one(source_str))
+
+    assert parsed.input == source_str
+    assert parsed.ingredient.original_text == source_str
+    assert parsed.ingredient.quantity == pytest.approx(quantity)
+    assert parsed.ingredient.unit
+    assert parsed.ingredient.food
+    assert parsed.ingredient.food.name == food
+
+
+@pytest.mark.parametrize(
+    ("source_str", "expected_quantity", "expected_note"),
+    [
+        ("2 to 3 tbsp butter", 2, "(2-3 tbsps)"),
+        ("2-3 cloves garlic", 2, "(2-3 cloves)"),
+        ("4-6 slices bacon", 4, "(4-6 slices)"),
+        ("2 to 3 tbsp butter, softened", 2, "(2-3 tbsps) softened"),
+        ("2-2 cups flour", 2, None),
+        ("2 cups flour", 2, None),
+        ("2 teaspoons salt (to taste)", 2, "to taste"),
+    ],
+)
+@pytest.mark.asyncio
+async def test_nlp_parser_keeps_quantity_range(
+    unique_local_group_id: UUID4, source_str: str, expected_quantity: float, expected_note: str | None
+):
+    """The upper value of a range has no field, so the range text goes in the note."""
+
+    with session_context() as session:
+        parser = get_parser(RegisteredParser.nlp, unique_local_group_id, session, get_locale_provider())
+        parsed = await parser.parse_one(source_str)
+
+    assert parsed.ingredient.quantity == pytest.approx(expected_quantity)
+    assert (parsed.ingredient.note or None) == expected_note

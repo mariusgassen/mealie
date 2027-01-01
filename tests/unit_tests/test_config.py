@@ -53,8 +53,7 @@ def test_allowed_iframe_hosts_defaults(monkeypatch):
     app_settings = get_app_settings()
 
     # Secure defaults are always present and never empty (empty would disable iframe embeds).
-    assert "youtube.com" in app_settings.allowed_iframe_hosts
-    assert "vimeo.com" in app_settings.allowed_iframe_hosts
+    assert {"youtube.com", "vimeo.com"} <= set(app_settings.allowed_iframe_hosts)
 
 
 def test_allowed_iframe_hosts_extends_defaults(monkeypatch):
@@ -64,12 +63,28 @@ def test_allowed_iframe_hosts_extends_defaults(monkeypatch):
 
     hosts = app_settings.allowed_iframe_hosts
     # Configured hosts are normalized, blanks dropped, and defaults retained.
-    assert "example.com" in hosts
-    assert "trusted.tld" in hosts
-    assert "youtube.com" in hosts
+    assert {"example.com", "trusted.tld", "youtube.com"} <= set(hosts)
     assert "" not in hosts
     # No duplicates.
     assert len(hosts) == len(set(hosts))
+
+
+@pytest.mark.parametrize(
+    ("allowed", "url", "expected"),
+    [
+        ("", "json://10.0.0.1/hook", True),
+        ("ntfys, Discord", "ntfys://ntfy.sh/topic", True),
+        ("ntfys, Discord", "DISCORD://id/token", True),
+        ("ntfys, Discord", "ntfy://ntfy.sh/topic", False),
+        ("ntfys, Discord", "json://10.0.0.1/hook", False),
+        ("ntfys", "not-a-url", False),
+    ],
+)
+def test_is_apprise_url_allowed(allowed: str, url: str, expected: bool, monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setenv("APPRISE_ALLOWED_SCHEMAS", allowed)
+    get_app_settings.cache_clear()
+
+    assert get_app_settings().is_apprise_url_allowed(url) is expected
 
 
 def test_default_connection_args(monkeypatch):
@@ -118,6 +133,14 @@ psql_validation_cases = [
             "POSTGRES_URL_OVERRIDE",
             "postgresql://mealie:P@ssword!@#$%%^^&&**()+;'\"'<>?{}[]@postgres/mealie",
             "postgresql+psycopg2://mealie:P%40ssword%21%40%23%24%25%25%5E%5E%26%26%2A%2A%28%29%2B%3B%27%22%27%3C%3E%3F%7B%7D%5B%5D@postgres/mealie",
+        ],
+    ),
+    (
+        "slash_in_password",
+        [
+            "POSTGRES_PASSWORD",
+            "My/Password",
+            "My%2FPassword",
         ],
     ),
     (

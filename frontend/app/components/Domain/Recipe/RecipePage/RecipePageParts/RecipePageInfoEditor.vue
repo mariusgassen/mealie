@@ -10,10 +10,9 @@
     <v-container class="ma-0 pa-0">
       <v-row>
         <v-col cols="3">
-          <v-number-input
+          <BaseNumberInput
             :model-value="recipe.recipeServings"
             :min="0"
-            :precision="null"
             density="compact"
             :label="$t('recipe.servings')"
             control-variant="hidden"
@@ -21,10 +20,9 @@
           />
         </v-col>
         <v-col cols="3">
-          <v-number-input
+          <BaseNumberInput
             :model-value="recipe.recipeYieldQuantity"
             :min="0"
-            :precision="null"
             density="compact"
             :label="$t('recipe.yield')"
             control-variant="hidden"
@@ -69,8 +67,7 @@
 <script setup lang="ts">
 import RecipeTimeInput from "~/components/Domain/Recipe/RecipeTimeInput.vue";
 import { validators } from "~/composables/use-validators";
-import type { NoUndefinedField } from "~/lib/api/types/non-generated";
-import type { Recipe } from "~/lib/api/types/recipe";
+import type { RecipeOut } from "~/lib/api/types/recipe";
 
-const recipe = defineModel<NoUndefinedField<Recipe>>({ required: true });
+const recipe = defineModel<RecipeOut>({ required: true });
 </script>

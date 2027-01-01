@@ -42,7 +42,7 @@
         color="info"
         button-style
         :slug="recipe.slug"
-        :recipe-name="recipe.name!"
+        :recipe-name="recipe.name"
       />
       <div v-if="loggedIn">
         <v-tooltip v-if="canEdit" location="bottom" color="info">
@@ -72,18 +72,19 @@
       <RecipeContextMenu
         show-print
         :menu-top="false"
-        :name="recipe.name!"
-        :slug="recipe.slug!"
+        :name="recipe.name"
+        :slug="recipe.slug"
         :menu-icon="$globals.icons.dotsVertical"
         fab
         color="info"
         :card-menu="false"
         :recipe="recipe"
-        :recipe-id="recipe.id!"
+        :recipe-id="recipe.id"
         :recipe-scale="recipeScale"
         :use-items="{
           edit: false,
           download: loggedIn,
+          downloadPdf: loggedIn,
           duplicate: loggedIn,
           mealplanner: loggedIn,
           shoppingList: loggedIn,
@@ -104,10 +105,10 @@
 import RecipeContextMenu from "./RecipeContextMenu/RecipeContextMenu.vue";
 import RecipeFavoriteBadge from "./RecipeFavoriteBadge.vue";
 import RecipeTimelineBadge from "./RecipeTimelineBadge.vue";
-import type { Recipe } from "~/lib/api/types/recipe";
+import type { RecipeOut } from "~/lib/api/types/recipe";
 
 interface Props {
-  recipe: Recipe;
+  recipe: RecipeOut;
   slug: string;
   recipeScale?: number;
   name: string;

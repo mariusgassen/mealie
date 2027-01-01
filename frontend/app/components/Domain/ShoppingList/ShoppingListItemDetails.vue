@@ -1,13 +1,12 @@
 <template>
   <div class="d-flex ga-3">
-    <v-number-input
-      v-model="listItem.quantity"
-      hide-details
+    <BaseNumberInput
+      :model-value="listItem.quantity"
+      hide-details="auto"
       :label="$t('form.quantity-label-abbreviated')"
       :min="0"
-      :precision="null"
       style="flex: 5"
-      inset
+      @update:model-value="listItem.quantity = $event ?? 0"
       @keydown.enter.prevent="emit('save')"
     />
     <InputLabelType
@@ -59,7 +58,7 @@
 import { useShoppingListItemEditor } from "~/composables/shopping-list-page/use-shopping-list-item-editor";
 import type { ShoppingListItemOut } from "~/lib/api/types/household";
 import type { MultiPurposeLabelOut } from "~/lib/api/types/labels";
-import type { IngredientUnit } from "~/lib/api/types/recipe";
+import type { IngredientUnitOut } from "~/lib/api/types/recipe";
 
 // modelValue as reactive v-model
 const listItem = defineModel<ShoppingListItemOut>({ required: true });
@@ -70,7 +69,7 @@ defineProps({
     required: true,
   },
   units: {
-    type: Array as () => IngredientUnit[],
+    type: Array as () => IngredientUnitOut[],
     required: true,
   },
 });

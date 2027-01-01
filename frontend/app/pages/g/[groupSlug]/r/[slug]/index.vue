@@ -15,7 +15,7 @@ import { useAsyncKey } from "~/composables/use-utils";
 import RecipePage from "~/components/Domain/Recipe/RecipePage/RecipePage.vue";
 import { usePublicExploreApi } from "~/composables/api/api-client";
 import { useRecipe } from "~/composables/recipes";
-import type { Recipe } from "~/lib/api/types/recipe";
+import type { RecipeOut } from "~/lib/api/types/recipe";
 
 const auth = useMealieAuth();
 const { isOwnGroup } = useLoggedInState();
@@ -25,7 +25,7 @@ useSeoMeta({ title });
 
 const router = useRouter();
 
-const recipe = ref<Recipe | null>(null);
+const recipe = ref<RecipeOut | null>(null);
 
 async function loadRecipe(slug: string) {
   const { recipe: data, fetchRecipe } = useRecipe(slug, false);

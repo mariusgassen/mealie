@@ -1,5 +1,5 @@
 /* tslint:disable */
-/* eslint-disable */
+
 /**
 /* This file was automatically generated from pydantic models by running pydantic2ts.
 /* Do not modify it by hand - just update the pydantic models and then re-run the script
@@ -40,7 +40,9 @@ export interface RequestQuery {
   queryFilter?: string | null;
   paginationSeed?: string | null;
 }
-export interface SSEDataEventBase {}
+export interface SSEDataEventBase {
+  [k: string]: never;
+}
 export interface SSEDataEventDone {
   slug: string;
 }

@@ -31,6 +31,31 @@ export interface AdminAboutInfo {
   buildId: string;
   recipeScraperVersion: string;
 }
+export interface AdminThemeOut {
+  theme: AppTheme;
+  defaults: AppTheme;
+  overridden: string[];
+}
+export interface AppTheme {
+  lightPrimary?: string;
+  lightAccent?: string;
+  lightSecondary?: string;
+  lightSuccess?: string;
+  lightInfo?: string;
+  lightWarning?: string;
+  lightError?: string;
+  lightBackground?: string;
+  lightSurface?: string;
+  darkPrimary?: string;
+  darkAccent?: string;
+  darkSecondary?: string;
+  darkSuccess?: string;
+  darkInfo?: string;
+  darkWarning?: string;
+  darkError?: string;
+  darkBackground?: string;
+  darkSurface?: string;
+}
 export interface AllBackups {
   imports: BackupFile[];
   templates: string[];
@@ -69,143 +94,6 @@ export interface AppStatistics {
   uncategorizedRecipes: number;
   untaggedRecipes: number;
 }
-export interface AppTheme {
-  lightPrimary?: string;
-  lightAccent?: string;
-  lightSecondary?: string;
-  lightSuccess?: string;
-  lightInfo?: string;
-  lightWarning?: string;
-  lightError?: string;
-  lightBackground?: string;
-  lightSurface?: string;
-  darkPrimary?: string;
-  darkAccent?: string;
-  darkSecondary?: string;
-  darkSuccess?: string;
-  darkInfo?: string;
-  darkWarning?: string;
-  darkError?: string;
-  darkBackground?: string;
-  darkSurface?: string;
-}
-export interface BackupOptions {
-  recipes?: boolean;
-  settings?: boolean;
-  themes?: boolean;
-  groups?: boolean;
-  users?: boolean;
-  notifications?: boolean;
-}
-export interface CheckAppConfig {
-  emailReady: boolean;
-  ldapReady: boolean;
-  ldapDisabled: boolean;
-  oidcReady: boolean;
-  oidcDisabled: boolean;
-  reverseProxyAuthReady: boolean;
-  reverseProxyAuthDisabled: boolean;
-  baseUrlSet: boolean;
-  isUpToDate: boolean;
-}
-export interface ChowdownURL {
-  url: string;
-}
-export interface CommentImport {
-  name: string;
-  status: boolean;
-  exception?: string | null;
-}
-export interface CreateBackup {
-  tag?: string | null;
-  options: BackupOptions;
-  templates?: string[] | null;
-}
-export interface DebugResponse {
-  success: boolean;
-  response?: string | null;
-}
-export interface EmailReady {
-  ready: boolean;
-}
-export interface EmailSuccess {
-  success: boolean;
-  error?: string | null;
-}
-export interface EmailTest {
-  email: string;
-}
-export interface GroupImport {
-  name: string;
-  status: boolean;
-  exception?: string | null;
-}
-export interface ImportBase {
-  name: string;
-  status: boolean;
-  exception?: string | null;
-}
-export interface ImportJob {
-  recipes?: boolean;
-  settings?: boolean;
-  themes?: boolean;
-  groups?: boolean;
-  users?: boolean;
-  notifications?: boolean;
-  name: string;
-  force?: boolean;
-  rebase?: boolean;
-}
-export interface MaintenanceLogs {
-  logs: string[];
-}
-export interface MaintenanceStorageDetails {
-  tempDirSize: string;
-  backupsDirSize: string;
-  groupsDirSize: string;
-  recipesDirSize: string;
-  userDirSize: string;
-}
-export interface MaintenanceSummary {
-  dataDirSize: string;
-  cleanableImages: number;
-  cleanableDirs: number;
-}
-export interface MigrationFile {
-  name: string;
-  date: string;
-}
-export interface MigrationImport {
-  name: string;
-  status: boolean;
-  exception?: string | null;
-  slug?: string | null;
-}
-export interface Migrations {
-  type: string;
-  files?: MigrationFile[];
-}
-export interface RecipeImport {
-  name: string;
-  status: boolean;
-  exception?: string | null;
-  slug?: string | null;
-}
-export interface SettingsImport {
-  name: string;
-  status: boolean;
-  exception?: string | null;
-}
-export interface UserImport {
-  name: string;
-  status: boolean;
-  exception?: string | null;
-}
-export interface AdminThemeOut {
-  theme: AppTheme;
-  defaults: AppTheme;
-  overridden: string[];
-}
 export interface AppThemeUpdate {
   lightPrimary?: string | null;
   lightAccent?: string | null;
@@ -226,6 +114,51 @@ export interface AppThemeUpdate {
   darkBackground?: string | null;
   darkSurface?: string | null;
 }
+export interface CheckAppConfig {
+  emailReady: boolean;
+  ldapReady: boolean;
+  ldapDisabled: boolean;
+  oidcReady: boolean;
+  oidcDisabled: boolean;
+  reverseProxyAuthReady: boolean;
+  reverseProxyAuthDisabled: boolean;
+  baseUrlSet: boolean;
+  isUpToDate: boolean;
+}
+export interface DebugResponse {
+  success: boolean;
+  response?: string | null;
+}
+export interface EmailReady {
+  ready: boolean;
+}
+export interface EmailSuccess {
+  success: boolean;
+  error?: string | null;
+}
+export interface EmailTest {
+  email: string;
+}
+export interface MaintenanceStorageDetails {
+  tempDirSize: string;
+  backupsDirSize: string;
+  groupsDirSize: string;
+  recipesDirSize: string;
+  userDirSize: string;
+}
+export interface MaintenanceSummary {
+  dataDirSize: string;
+  cleanableImages: number;
+  cleanableDirs: number;
+}
+export interface MigrationFile {
+  name: string;
+  date: string;
+}
+export interface Migrations {
+  type: string;
+  files?: MigrationFile[];
+}
 export interface ServerThemeOverrideOut {
   id: string;
   key: string;
@@ -239,4 +172,7 @@ export interface ThemePresetOut {
   id: string;
   name: string;
   colors: AppThemeUpdate;
+}
+export interface MealieOutModel {
+  [k: string]: never;
 }

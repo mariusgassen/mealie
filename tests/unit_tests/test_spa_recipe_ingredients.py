@@ -1,10 +1,12 @@
 import json
+from uuid import uuid4
 
 import pytest
 from bs4 import BeautifulSoup
 
 from mealie.routes import spa
-from mealie.schema.recipe.recipe import Recipe
+from mealie.schema.recipe.recipe_organizers import ToolOut
+from tests.utils.factories import build_recipe
 
 
 @pytest.mark.parametrize(
@@ -50,9 +52,21 @@ from mealie.schema.recipe.recipe import Recipe
 )
 def test_recipe_ingredient_jsonld(ingredient: dict, expected: str, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(spa, "__contents", "<html><head></head><body></body></html>")
-    recipe = Recipe.model_validate({"name": "Test recipe", "recipeIngredient": [ingredient]})
+    recipe = build_recipe(name="Test recipe", recipe_ingredient=[ingredient])
 
     soup = BeautifulSoup(spa.content_with_meta("home", recipe), "html.parser")
     script = soup.find("script", type="application/ld+json")
     assert script is not None
     assert json.loads(script.text)["recipeIngredient"] == [expected]
+
+
+def test_recipe_tool_jsonld(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(spa, "__contents", "<html><head></head><body></body></html>")
+    group_id = uuid4()
+    tool = ToolOut(id=uuid4(), group_id=group_id, name="Dutch oven", slug="dutch-oven")
+    recipe = build_recipe(name="Test recipe", group_id=group_id, tools=[tool])
+
+    soup = BeautifulSoup(spa.content_with_meta("home", recipe), "html.parser")
+    script = soup.find("script", type="application/ld+json")
+    assert script is not None
+    assert json.loads(script.text)["tool"] == ["Dutch oven"]
