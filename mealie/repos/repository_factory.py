@@ -45,12 +45,8 @@ from mealie.repos.repository_foods import RepositoryFood
 from mealie.repos.repository_household import RepositoryHousehold, RepositoryHouseholdRecipes
 from mealie.repos.repository_meal_plan_rules import RepositoryMealPlanRules
 from mealie.repos.repository_units import RepositoryUnit
-<<<<<<< HEAD
 from mealie.schema.admin.theme import ServerThemeOverrideOut, ThemePresetOut
-from mealie.schema.cookbook.cookbook import ReadCookBook
-=======
 from mealie.schema.cookbook.cookbook import CookBookOut
->>>>>>> upstream/mealie-next
 from mealie.schema.group.ai_providers import AIPromptOverrideOut, AIProviderOut, AIProviderSettingsOut
 from mealie.schema.group.group_exports import GroupDataExport
 from mealie.schema.group.group_preferences import GroupPreferencesOut

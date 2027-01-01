@@ -342,17 +342,11 @@
     "lock-recipe-edits-from-other-households": "Änderungen an Rezepten durch andere Haushalte sperren",
     "lock-recipe-edits-from-other-households-description": "Wenn aktiviert, können nur Benutzer deines Haushalts Rezepte bearbeiten, die in deinem Haushalt erstellt wurden",
     "lock-recipe-edits-from-other-households-admin-note": "Site-Administratoren können Rezepte in jedem Haushalt immer bearbeiten oder löschen, unabhängig von dieser Einstellung.",
-<<<<<<< HEAD
-    "household-recipe-preferences": "Haushalt Rezept-Einstellungen",
-    "default-recipe-preferences-description": "Das sind die Standardeinstellungen, wenn ein neues Rezept in deinem Haushalt erstellt wird. Sie können für einzelne Rezepte in den Rezepteinstellungen geändert werden.",
+    "household-recipe-preferences": "Rezept-Einstellungen des Haushalts",
+    "default-recipe-preferences-description": "Das sind die Standardeinstellungen für neue Rezepte in deinem Haushalt. Sie können pro Rezept in den Rezept-Einstellungen geändert werden.",
     "household-preferences": "Haushaltskonfiguration",
     "default-measurement-system": "Standard-Maßsystem",
     "default-measurement-system-description": "Wenn festgelegt, werden mit KI importierte Rezepte in dieses Maßsystem umgerechnet. Bei „Wie geschrieben\" bleiben die ursprünglichen Einheiten der Quelle erhalten."
-=======
-    "household-recipe-preferences": "Rezept-Einstellungen des Haushalts",
-    "default-recipe-preferences-description": "Das sind die Standardeinstellungen für neue Rezepte in deinem Haushalt. Sie können pro Rezept in den Rezept-Einstellungen geändert werden.",
-    "household-preferences": "Haushaltskonfiguration"
->>>>>>> upstream/mealie-next
   },
   "meal-plan": {
     "create-a-new-meal-plan": "Neue Mahlzeit planen",
@@ -458,13 +452,8 @@
       "title": "Paprika Recipe Manager"
     },
     "mealie-pre-v1": {
-<<<<<<< HEAD
-      "description-long": "Mealie kann Rezepte aus einer Mealie-Version vor v1.0 importieren. Exportiere deine Rezepte aus der alten Instanz und lade die Zip-Datei unten hoch. Beachte, dass aus dem Export nur Rezepte importiert werden können. Dies gilt nur für Instanzen älter als v1.0. Ein Backup ab v1.0 oder neuer sollte stattdessen mit den Backup- und Wiederherstellungswerkzeugen wiederhergestellt werden.",
-      "title": "Mealie Pre v1.0"
-=======
       "description-long": "Mealie kann Rezepte aus Mealie-Versionen vor v1.0 importieren. Exportiere deine Rezepte aus der alten Instanz und lade die Zip-Datei unten hoch. Beachte, dass aus dem Export nur Rezepte importiert werden können. Das gilt nur für Instanzen älter als v1.0. Eine Sicherung ab v1.0 solltest du über die Sicherungsfunktion wiederherstellen.",
       "title": "Mealie vor v1.0"
->>>>>>> upstream/mealie-next
     },
     "tandoor": {
       "description-long": "Mealie kann Rezepte aus Tandoor importieren. Exportiere deine Daten im Format „Default“ und lade dann unten die .zip-Datei hoch.",
@@ -475,13 +464,8 @@
       "title": "DVO Cook'n X3"
     },
     "recipe-data-migrations": "Rezeptdatenmigration",
-<<<<<<< HEAD
-    "recipe-data-migrations-explanation": "Rezepte können von einer anderen unterstützten Anwendung zu Mealie migriert werden. Das ist ein guter Weg, um mit Mealie zu starten. Um Daten zwischen Mealie-Instanzen zu verschieben oder ein älteres Mealie-Backup wiederherzustellen, nutze stattdessen die Backup- und Wiederherstellungswerkzeuge.",
-    "migration-description": "Kommst du von einer anderen Anwendung oder einer Mealie-Version älter als v1.0? Schau dir die Migrationen an und prüfe, ob deine Daten importiert werden können.",
-=======
     "recipe-data-migrations-explanation": "Rezepte können aus einer anderen unterstützten Anwendung zu Mealie migriert werden. So gelingt der Einstieg in Mealie ganz einfach. Um Daten zwischen Mealie-Instanzen zu verschieben oder eine frühere Mealie-Sicherung wiederherzustellen, verwende stattdessen die Sicherungsfunktion.",
     "migration-description": "Wechselst du von einer anderen Anwendung oder einer Version vor Mealie 1.0? Prüfe die Migrations-Optionen, ggf. können deine Daten importiert werden.",
->>>>>>> upstream/mealie-next
     "choose-migration-type": "Migrationsart wählen",
     "tag-all-recipes": "Alle Rezepte mit Schlagwort {tag-name} versehen",
     "recipe-1": "Rezept 1",
@@ -603,11 +587,7 @@
     "successfully-added-to-list": "Erfolgreich zur Liste hinzugefügt",
     "recipe-added-to-mealplan": "Rezept zum Essensplan hinzugefügt",
     "failed-to-add-recipes-to-list": "Fehler beim Hinzufügen des Rezepts zur Einkaufsliste",
-<<<<<<< HEAD
-    "failed-to-add-recipe-to-mealplan": "Rezept konnte nicht zum Essensplan hinzugefügt werden",
-=======
     "failed-to-add-recipe-to-mealplan": "Fehler beim Hinzufügen des Rezepts zum Essensplan",
->>>>>>> upstream/mealie-next
     "yield": "Portionsangabe",
     "yields-amount-with-text": "Ergibt {amount} {text}",
     "yield-text": "Portionsangabe (Text)",
@@ -671,19 +651,13 @@
     "import-with-ai-description": "Erstelle mit KI ein Rezept aus fast allem. Gib einen Link an, lade Fotos eines Rezepts oder ein Dokument hoch, füge ein Rezept als Text, HTML oder JSON ein oder kombiniere diese Möglichkeiten. Alles, was du angibst, wird zusammen als ein einziges Rezept gelesen.",
     "import-with-ai-subtitle": "Aus Text, Fotos oder einer URL importieren",
     "import-with-ai-video-description": "Du kannst Rezepte auch aus Videos importieren, zum Beispiel von Instagram oder YouTube. Füge einfach die Video-URL ein, und Mealie transkribiert den Inhalt zusammen mit allen weiteren Informationen, die du angibst.",
-<<<<<<< HEAD
+    "import-with-ai-without-ai-question": "Möchtest du ein Rezept ohne KI erstellen?",
+    "import-with-ai-use-url-import": "Benutze den URL-Import",
+    "import-with-ai-url-hint": "Optional. Wird als Quelle des Rezepts gespeichert. Videos werden transkribiert; bei anderen Seiten wird der Inhalt ausgelesen.",
     "import-source-link": "Link",
     "import-source-text": "Text",
     "import-source-photos": "Fotos",
     "import-source-json": "JSON",
-    "import-with-ai-without-ai-question": "Möchtest Du ein Rezept ohne KI erstellen?",
-    "import-with-ai-use-url-import": "Benutze den URL Importer",
-    "import-with-ai-url-hint": "Optional. Wird als Quelle des Rezepts gespeichert.",
-=======
-    "import-with-ai-without-ai-question": "Möchtest du ein Rezept ohne KI erstellen?",
-    "import-with-ai-use-url-import": "Benutze den URL-Import",
-    "import-with-ai-url-hint": "Optional. Wird als Quelle des Rezepts gespeichert. Videos werden transkribiert; bei anderen Seiten wird der Inhalt ausgelesen.",
->>>>>>> upstream/mealie-next
     "import-with-ai-content": "Rezepttext, HTML, JSON oder Notizen",
     "import-with-ai-content-hint": "Optional. Füge ein Rezept oder den Inhalt einer Seite ein, die Mealie nicht erreichen kann. Wird mit allen anderen Angaben kombiniert, sodass du das Feld auch für Notizen nutzen kannst – etwa für den Namen des Rezepts oder eine Korrektur.",
     "import-with-ai-provider-required": "Um Rezepte mit KI zu importieren, konfiguriere einen Standard-Anbieter in den KI-Einstellungen deiner Gruppe.",
@@ -694,15 +668,11 @@
     "import-with-ai-unsupported-file": "{name} hat kein unterstütztes Format. Wandle die Datei in .docx um oder verwende eine andere Datei.",
     "import-with-ai-unsupported-file-generic": "{name} hat kein unterstütztes Format.",
     "create-new-organizers": "Neue Organizer erstellen",
-<<<<<<< HEAD
-    "create-new-organizers-hint": "Tags, Kategorien und Werkzeuge aus dem Rezept werden immer mit deinen bestehenden abgeglichen. Aktiviere diese Option, um auch fehlende neu zu erstellen.",
+    "create-new-organizers-hint": "Schlagwörter, Kategorien und Utensilien aus dem Rezept werden immer mit deinen bestehenden abgeglichen. Aktiviere diese Option, um fehlende neu zu erstellen.",
     "include-transcription": "Video-Audio transkribieren",
     "include-transcription-hint": "Wenn ein Video keine Untertitel hat, kann Mealie dessen Audio mit KI transkribieren, um ein Transkript zu erhalten. Deaktiviere dies, um diesen Schritt zu überspringen – vorhandene Untertitel werden weiterhin verwendet, und Titel, Beschreibung und Vorschaubild werden unabhängig von dieser Einstellung immer verwendet.",
     "convert-measurement-system": "Maßeinheiten umrechnen",
     "convert-measurement-system-hint": "Deaktiviere dies, um die ursprünglichen Maßeinheiten des Rezepts beizubehalten, anstatt sie in das Standard-Maßsystem deines Haushalts umzurechnen. Spart KI-Nutzung.",
-=======
-    "create-new-organizers-hint": "Schlagwörter, Kategorien und Utensilien aus dem Rezept werden immer mit deinen bestehenden abgeglichen. Aktiviere diese Option, um fehlende neu zu erstellen.",
->>>>>>> upstream/mealie-next
     "create-recipe": "Rezept erstellen",
     "create-recipe-description": "Erstelle ein neues Rezept von Grund auf.",
     "create-recipes": "Rezepte erstellen",
@@ -781,25 +751,15 @@
       "metric": "Metrisch",
       "metric-with-hint": "Metrisch (g, ml)",
       "imperial": "Imperial",
-<<<<<<< HEAD
-      "imperial-with-hint": "Imperial (Cups, Oz)"
-=======
       "imperial-with-hint": "Imperial (Cups, oz)"
->>>>>>> upstream/mealie-next
     },
     "parser": {
       "ingredient-parser": "Zutaten-Parser",
       "select-parser": "Parser auswählen",
       "dont-show-again": "Nicht wieder anzeigen",
-<<<<<<< HEAD
-      "try-again-with-parser": "Erneut versuchen mit {parser}",
-      "natural-language-processor": "Natürliche Sprachverarbeitung",
-      "natural-language-processor-english-only": "Die Natürliche Sprachverarbeitung ist auf englische Rezepte trainiert. Bei Rezepten in anderen Sprachen erkennt sie meist die Menge, aber nicht die Einheit, weshalb der Brute-Parser oder der KI-Parser in der Regel bessere Ergebnisse liefert.",
-=======
       "try-again-with-parser": "Mit {parser} erneut versuchen",
       "natural-language-processor": "Natürliche Sprachverarbeitung",
       "natural-language-processor-english-only": "Der Natural Language Processor wurde mit englischen Rezepten trainiert. Bei Rezepten in anderen Sprachen erkennt er in der Regel zwar die Menge, jedoch nicht die Einheit, sodass der Brute-Parser oder der KI-Parser meist bessere Ergebnisse liefert.",
->>>>>>> upstream/mealie-next
       "brute-parser": "Brute-Parser",
       "ai-parser": "KI-Parser",
       "missing-unit": "Fehlende Einheit erstellen: {unit}",
@@ -844,13 +804,8 @@
     "include-ingredients-on-hand": "Zutaten zur Hand einbeziehen",
     "include-tools-on-hand": "Utensilien zur Hand einbeziehen",
     "include-substitutions": "Alternativen einbeziehen",
-<<<<<<< HEAD
-    "substituting": "Ersetzung",
-    "substitute-for-food": "{substitute} für {food}",
-=======
     "substituting": "Ersetzt",
     "substitute-for-food": "{substitute} statt {food}",
->>>>>>> upstream/mealie-next
     "max-missing-ingredients": "Maximal fehlende Zutaten",
     "max-missing-tools": "Maximal fehlende Utensilien",
     "selected-tools": "Ausgewählte Utensilien",
@@ -1213,30 +1168,15 @@
     "select-language": "Sprache wählen",
     "columns": "Spalten",
     "combine": "Zusammenführen",
-<<<<<<< HEAD
-    "delete-unused": "Unbenutzte löschen",
-    "delete-unused-more": "+ {count} weitere",
-=======
     "delete-unused": "Ungenutzte löschen",
     "delete-unused-more": "+ {count} weitere",
     "associated-recipes": "Zugehörige Rezepte",
     "load-recipes-failed": "Rezepte konnten nicht geladen werden.",
     "retry": "Erneut versuchen",
->>>>>>> upstream/mealie-next
     "recipe-count": "Anzahl Rezepte",
     "categories": {
       "edit-category": "Kategorie bearbeiten",
       "new-category": "Neue Kategorie",
-<<<<<<< HEAD
-      "category-data": "Kategorien-Daten",
-      "combine-category": "Kategorie zusammenführen",
-      "source-category": "Quelle",
-      "target-category": "Ziel",
-      "merge-dialog-text": "Zusammenführen der ausgewählten Kategorien führt diese zu einer einzelnen Kategorie zusammen. Die Ausgangskategorie wird gelöscht und alle Verweise werden auf die Zielkategorie angepasst.",
-      "merge-category-example": "{category1} wird zu {category2} zusammengeführt",
-      "delete-unused-confirm": "Möchtest du diese unbenutzte Kategorie löschen? Dies kann nicht rückgängig gemacht werden. | Möchtest du diese {count} unbenutzten Kategorien löschen? Dies kann nicht rückgängig gemacht werden.",
-      "no-unused-categories": "Keine unbenutzten Kategorien zum Löschen vorhanden"
-=======
       "category-data": "Kategoriedaten",
       "combine-category": "Kategorien zusammenführen",
       "source-category": "Quell-Kategorie",
@@ -1245,7 +1185,6 @@
       "merge-category-example": "Zusammenführen von {category1} in {category2}",
       "delete-unused-confirm": "Diese ungenutzte Kategorie löschen? Diese Aktion kann nicht rückgängig gemacht werden. | {count} ungenutzte Kategorien löschen? Diese Aktion kann nicht rückgängig gemacht werden.",
       "no-unused-categories": "Keine ungenutzten Kategorien zum Löschen"
->>>>>>> upstream/mealie-next
     },
     "tags": {
       "new-tag": "Neues Schlagwort",
@@ -1450,19 +1389,11 @@
     "group-settings-description": "Verwalte deine allgemeinen Gruppeneinstellungen wie die Privatsphäre.",
     "household-description": "Diese Einstellungen betreffen deinen Haushalt. Änderungen wirken sich auf den gesamten Haushalt aus!",
     "household-settings": "Haushaltseinstellungen",
-<<<<<<< HEAD
-    "household-settings-description": "Verwalte deine Haushaltseinstellungen, wie Essensplan- und Datenschutzeinstellungen.",
-    "cookbooks-description": "Verwalte eine Sammlung mit Rezept-Kategorien und erstelle Seiten für sie.",
-    "members": "Mitglieder",
-    "members-description": "Erfahre, wer in deinem Haushalt ist und verwalte deren Berechtigungen.",
-    "webhooks-description": "Richte Webhooks ein, die an Tagen ausgelöst werden, an denen ein Essensplan geplant ist.",
-=======
     "household-settings-description": "Verwalte deine Haushaltseinstellungen wie Essensplan und Privatsphäre.",
     "cookbooks-description": "Verwalte eine Sammlung mit Rezept-Kategorien und erstelle Seiten für sie.",
     "members": "Mitglieder",
     "members-description": "Erfahre, wer in deinem Haushalt ist und verwalte deren Berechtigungen.",
     "webhooks-description": "Richte Webhooks ein, die an Tagen ausgelöst werden, für die du Essenspläne geplant hast.",
->>>>>>> upstream/mealie-next
     "notifiers": "Benachrichtigungen",
     "notifiers-description": "Richte E-Mail- und Push-Benachrichtigungen ein, die bei bestimmten Ereignissen ausgelöst werden.",
     "manage-data": "Daten verwalten",

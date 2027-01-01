@@ -1,17 +1,21 @@
 /* tslint:disable */
-/* eslint-disable */
+
 /**
 /* This file was automatically generated from pydantic models by running pydantic2ts.
 /* Do not modify it by hand - just update the pydantic models and then re-run the script
 */
 
+export type MeasurementSystem = "us" | "metric";
+
 export interface OpenAICompiledSource {
   contains_recipe: boolean;
   content: string;
   language?: string | null;
+  measurement_system?: MeasurementSystem | null;
   image_url?: string | null;
 }
 export interface OpenAIIngredient {
+  line?: number | null;
   quantity?: number | null;
   unit?: string | null;
   food?: string | null;
@@ -77,4 +81,6 @@ export interface OpenAIRecipeNutrition {
 export interface OpenAIText {
   text: string;
 }
-export interface OpenAIBase {}
+export interface OpenAIBase {
+  [k: string]: never;
+}

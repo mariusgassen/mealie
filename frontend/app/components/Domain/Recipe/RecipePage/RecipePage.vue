@@ -116,7 +116,6 @@
               <!-- Pinned beside the steps on desktop so quantities stay in view while reading -->
               <v-card
                 v-if="!isEditForm"
-<<<<<<< HEAD
                 flat
                 class="recipe-ingredients-card px-4 pb-3"
               >
@@ -127,17 +126,9 @@
                   :ingredient-storage-key="ingredientStorageKey"
                 />
               </v-card>
-              <RecipePageOrganizers v-if="$vuetify.display.mdAndUp" v-model="recipe" @item-selected="chipClicked" />
-=======
-                :recipe="displayedRecipe"
-                :scale="scale"
-                :ingredient-storage-key="ingredientStorageKey"
-                class="pr-2"
-              />
               <v-form v-if="$vuetify.display.mdAndUp" ref="sidebarForm" @submit.prevent>
-                <RecipePageOrganizers v-model="recipe" class="pr-2" @item-selected="chipClicked" />
+                <RecipePageOrganizers v-model="recipe" @item-selected="chipClicked" />
               </v-form>
->>>>>>> upstream/mealie-next
             </v-col>
             <!--
               the right column is always rendered, but it's layout width is determined by where the left column is
@@ -176,7 +167,6 @@
       />
       <RecipePrintContainer :recipe="displayedRecipe" :scale="scale" />
     </v-container>
-<<<<<<< HEAD
     <!-- Cook mode, one step at a time: the step plus the ingredients and amounts it needs -->
     <RecipePageCookSteps
       v-if="isCookMode && !isEditForm && cookView === 'steps'"
@@ -185,8 +175,6 @@
       :ingredient-storage-key="ingredientStorageKey"
       @close="toggleCookMode()"
     />
-    <!-- Cook mode displayes two columns with ingredients and instructions side by side, each being scrolled individually, allowing to view both at the same time -->
-=======
     <!-- Floating save button when toolbar scrolls out of view -->
     <v-fab
       v-if="isEditMode && !toolbarVisible"
@@ -204,7 +192,6 @@
       </v-tooltip>
     </v-fab>
     <!-- Cook mode displays two columns with ingredients and instructions side by side, each being scrolled individually, allowing to view both at the same time -->
->>>>>>> upstream/mealie-next
     <!-- The calc is to account for the navabar height (48px) -->
     <v-sheet
       v-show="isCookMode && cookView === 'all' && !hasLinkedIngredients"

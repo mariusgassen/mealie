@@ -1,5 +1,5 @@
 /* tslint:disable */
-/* eslint-disable */
+
 /**
 /* This file was automatically generated from pydantic models by running pydantic2ts.
 /* Do not modify it by hand - just update the pydantic models and then re-run the script
@@ -9,42 +9,6 @@ export type GroupRecipeActionType = "link" | "post";
 export type MeasurementSystem = "us" | "metric";
 export type WebhookType = "mealplan";
 
-<<<<<<< HEAD
-export interface CreateGroupRecipeAction {
-  actionType: GroupRecipeActionType;
-  title: string;
-  url: string;
-}
-export interface CreateHouseholdPreferences {
-  privateHousehold?: boolean;
-  showAnnouncements?: boolean;
-  lockRecipeEditsFromOtherHouseholds?: boolean;
-  firstDayOfWeek?: number;
-  recipePublic?: boolean;
-  recipeShowNutrition?: boolean;
-  recipeShowAssets?: boolean;
-  recipeLandscapeView?: boolean;
-  recipeDisableComments?: boolean;
-  defaultMeasurementSystem?: MeasurementSystem | null;
-}
-export interface CreateInviteToken {
-  uses: number;
-  groupId?: string | null;
-  householdId?: string | null;
-}
-export interface CreateWebhook {
-  enabled?: boolean;
-  name?: string;
-  url?: string;
-  webhookType?: WebhookType;
-  scheduledTime: string;
-}
-export interface EmailInitationResponse {
-  success: boolean;
-  error?: string | null;
-}
-=======
->>>>>>> upstream/mealie-next
 export interface EmailInvitation {
   email: string;
   token: string;
@@ -192,9 +156,7 @@ export interface HouseholdPreferencesUpdate {
   recipeShowAssets?: boolean;
   recipeLandscapeView?: boolean;
   recipeDisableComments?: boolean;
-<<<<<<< HEAD
   defaultMeasurementSystem?: MeasurementSystem | null;
-=======
 }
 export interface HouseholdCreate {
   groupId?: string | null;
@@ -221,7 +183,7 @@ export interface HouseholdPreferencesOut {
   recipeShowAssets: boolean;
   recipeLandscapeView: boolean;
   recipeDisableComments: boolean;
->>>>>>> upstream/mealie-next
+  defaultMeasurementSystem: MeasurementSystem | null;
   id: string;
 }
 export interface HouseholdUserSummary {
@@ -249,6 +211,7 @@ export interface HouseholdPreferencesCreate {
   recipeShowAssets?: boolean;
   recipeLandscapeView?: boolean;
   recipeDisableComments?: boolean;
+  defaultMeasurementSystem?: MeasurementSystem | null;
 }
 export interface HouseholdPreferencesSave {
   privateHousehold?: boolean;
@@ -261,6 +224,7 @@ export interface HouseholdPreferencesSave {
   recipeShowAssets?: boolean;
   recipeLandscapeView?: boolean;
   recipeDisableComments?: boolean;
+  defaultMeasurementSystem?: MeasurementSystem | null;
   householdId: string;
 }
 export interface HouseholdRecipeBase {
@@ -319,31 +283,7 @@ export interface InviteTokenOut {
   groupId: string;
   householdId: string;
 }
-<<<<<<< HEAD
-export interface SaveGroupRecipeAction {
-  actionType: GroupRecipeActionType;
-  title: string;
-  url: string;
-  groupId: string;
-  householdId: string;
-}
-export interface SaveHouseholdPreferences {
-  privateHousehold?: boolean;
-  showAnnouncements?: boolean;
-  lockRecipeEditsFromOtherHouseholds?: boolean;
-  firstDayOfWeek?: number;
-  recipePublic?: boolean;
-  recipeShowNutrition?: boolean;
-  recipeShowAssets?: boolean;
-  recipeLandscapeView?: boolean;
-  recipeDisableComments?: boolean;
-  defaultMeasurementSystem?: MeasurementSystem | null;
-  householdId: string;
-}
-export interface SaveInviteToken {
-=======
 export interface InviteTokenSave {
->>>>>>> upstream/mealie-next
   usesLeft: number;
   groupId: string;
   householdId: string;
@@ -874,33 +814,11 @@ export interface WebhookSave {
   webhookType?: WebhookType;
   scheduledTime: string;
   groupId: string;
-<<<<<<< HEAD
-  name: string;
-  id: string;
-  slug: string;
-}
-export interface UpdateHouseholdAdmin {
-  groupId: string;
-  name: string;
-  id: string;
-  preferences?: UpdateHouseholdPreferences | null;
-}
-export interface UpdateHouseholdPreferences {
-  privateHousehold?: boolean;
-  showAnnouncements?: boolean;
-  lockRecipeEditsFromOtherHouseholds?: boolean;
-  firstDayOfWeek?: number;
-  recipePublic?: boolean;
-  recipeShowNutrition?: boolean;
-  recipeShowAssets?: boolean;
-  recipeLandscapeView?: boolean;
-  recipeDisableComments?: boolean;
-  defaultMeasurementSystem?: MeasurementSystem | null;
-=======
   householdId: string;
->>>>>>> upstream/mealie-next
 }
-export interface MealieOutModel {}
+export interface MealieOutModel {
+  [k: string]: never;
+}
 export interface RecipeIngredientBase {
   quantity?: number | null;
   unit?: IngredientUnitOut | IngredientUnitCreate | null;

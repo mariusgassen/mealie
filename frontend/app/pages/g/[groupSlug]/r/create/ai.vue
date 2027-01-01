@@ -10,7 +10,6 @@
         </v-alert>
       </v-card-text>
       <v-card-text v-else>
-<<<<<<< HEAD
         <div class="d-flex flex-wrap ga-2 mb-2">
           <v-chip
             v-for="option in sourceOptions"
@@ -24,82 +23,6 @@
             {{ option.label }}
           </v-chip>
         </div>
-=======
-        <p>{{ $t('recipe.import-with-ai-description') }}</p>
-        <p v-if="videosEnabled">
-          {{ $t('recipe.import-with-ai-video-description') }}
-        </p>
-        <br>
-        <p>
-          {{ $t('recipe.import-with-ai-without-ai-question') }}
-          <router-link :to="urlImporterTarget" class="text-primary">{{ $t('recipe.import-with-ai-use-url-import') }}</router-link>.
-        </p>
-        <p>
-          {{ $t('recipe.scrape-recipe-have-raw-html-or-json-data') }}
-          <router-link :to="htmlOrJsonImporterTarget" class="text-primary">{{ $t('recipe.scrape-recipe-you-can-import-from-raw-data-directly') }}</router-link>.
-        </p>
-
-        <v-text-field
-          v-model="recipeUrl"
-          :label="$t('new-recipe.recipe-url')"
-          :prepend-inner-icon="$globals.icons.link"
-          validate-on="blur"
-          variant="solo-filled"
-          clearable
-          rounded
-          :rules="[validators.urlOptional]"
-          :hint="$t('recipe.import-with-ai-url-hint')"
-          persistent-hint
-          class="mt-8 mb-4"
-          :disabled="state.loading"
-        />
-
-        <v-switch
-          v-model="state.isEditJSON"
-          :label="$t('recipe.json-editor')"
-          color="primary"
-          class="mt-2"
-          :disabled="state.loading"
-          @change="handleIsEditJson"
-        />
-        <RecipeJsonEditor
-          v-if="state.isEditJSON"
-          v-model="newRecipeData"
-          height="250px"
-          mode="code"
-          :main-menu-bar="false"
-        />
-        <v-textarea
-          v-else
-          v-model="newRecipeData"
-          :label="$t('recipe.import-with-ai-content')"
-          :prepend-inner-icon="$globals.icons.textBox"
-          validate-on="blur"
-          variant="solo-filled"
-          clearable
-          rounded
-          :hint="$t('recipe.import-with-ai-content-hint')"
-          persistent-hint
-          :disabled="state.loading"
-        />
-
-        <div class="mt-6">
-          <RecipeImportImages
-            v-model="uploadedImages"
-            v-model:documents="documentFiles"
-            :images-enabled="imagesEnabled"
-            :disabled="state.loading"
-          />
-        </div>
-        <v-alert
-          v-if="!imagesEnabled"
-          type="info"
-          variant="tonal"
-          class="mt-6"
-        >
-          {{ $t('recipe.import-with-ai-image-provider-required') }}
-        </v-alert>
->>>>>>> upstream/mealie-next
 
         <template v-if="has('url')">
           <v-text-field
@@ -156,13 +79,18 @@
         </template>
 
         <template v-if="has('images')">
-          <div v-if="imagesEnabled" class="mb-4">
-            <RecipeImportImages v-model="uploadedImages" :disabled="state.loading" />
-          </div>
+          <RecipeImportImages
+            v-model="uploadedImages"
+            v-model:documents="documentFiles"
+            :images-enabled="imagesEnabled"
+            :disabled="state.loading"
+            class="mb-4"
+          />
           <v-alert
-            v-else
+            v-if="!imagesEnabled"
             type="info"
             variant="tonal"
+            class="mb-4"
           >
             {{ $t('recipe.import-with-ai-image-provider-required') }}
           </v-alert>
@@ -366,16 +294,13 @@ const contentAsString = computed(() => {
   return typeof data === "string" ? data : JSON.stringify(data);
 });
 
-<<<<<<< HEAD
 // every selected source is read together; hidden ones are not sent, whatever was typed in them
 const activeUrl = computed(() => (has("url") ? recipeUrl.value : null));
 const activeContent = computed(() => (has("text") || has("json") ? contentAsString.value : null));
 const activeImages = computed(() => (has("images") ? uploadedImages.value : []));
+const activeDocuments = computed(() => (has("images") ? documentFiles.value : []));
 
-const hasSource = computed(() => !!(activeUrl.value || activeContent.value || activeImages.value.length));
-=======
-const hasSource = computed(() => !!(recipeUrl.value || contentAsString.value || uploadedImages.value.length || documentFiles.value.length));
->>>>>>> upstream/mealie-next
+const hasSource = computed(() => !!(activeUrl.value || activeContent.value || activeImages.value.length || activeDocuments.value.length));
 
 function handleIsEditJson() {
   if (state.isEditJSON) {
@@ -435,16 +360,10 @@ async function createRecipe() {
 
   const { data, error } = await api.recipes.createOneWithAI(
     {
-<<<<<<< HEAD
       content: activeContent.value,
       url: activeUrl.value,
       images: activeImages.value,
-=======
-      content: contentAsString.value,
-      url: recipeUrl.value,
-      images: uploadedImages.value,
-      documents: documentFiles.value,
->>>>>>> upstream/mealie-next
+      documents: activeDocuments.value,
       translateLanguage: translateRecipe.value ? i18n.locale.value : null,
       createNewOrganizers: createNewOrganizers.value,
       includeTranscription: includeTranscription.value,

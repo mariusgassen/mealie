@@ -110,7 +110,6 @@ export interface AIProviderUpdate {
     [k: string]: string;
   };
 }
-<<<<<<< HEAD
 export interface AIRequestLogEntry {
   timestamp: string;
   requestType: string;
@@ -120,13 +119,6 @@ export interface AIRequestLogEntry {
   rawResponse?: string | null;
   error?: string | null;
 }
-export interface CreateGroupPreferences {
-  privateGroup?: boolean;
-  showAnnouncements?: boolean;
-  groupId: string;
-}
-=======
->>>>>>> upstream/mealie-next
 export interface DataMigrationCreate {
   sourceType: SupportedMigrations;
 }
@@ -169,4 +161,6 @@ export interface GroupStorage {
 export interface SeederConfig {
   locale: string;
 }
-export interface MealieOutModel {}
+export interface MealieOutModel {
+  [k: string]: never;
+}

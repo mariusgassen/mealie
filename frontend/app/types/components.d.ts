@@ -18,6 +18,7 @@ import type BaseExpansionPanels from "@/components/global/BaseExpansionPanels.vu
 import type BaseHelpText from "@/components/global/BaseHelpText.vue";
 import type BaseKeyValueEditor from "@/components/global/BaseKeyValueEditor.vue";
 import type BaseMenu from "@/components/global/BaseMenu.vue";
+import type BaseNumberInput from "@/components/global/BaseNumberInput.vue";
 import type BaseOverflowButton from "@/components/global/BaseOverflowButton.vue";
 import type BasePageTitle from "@/components/global/BasePageTitle.vue";
 import type ButtonLink from "@/components/global/ButtonLink.vue";
@@ -64,6 +65,7 @@ declare module "vue" {
     BaseHelpText: typeof BaseHelpText;
     BaseKeyValueEditor: typeof BaseKeyValueEditor;
     BaseMenu: typeof BaseMenu;
+    BaseNumberInput: typeof BaseNumberInput;
     BaseOverflowButton: typeof BaseOverflowButton;
     BasePageTitle: typeof BasePageTitle;
     ButtonLink: typeof ButtonLink;

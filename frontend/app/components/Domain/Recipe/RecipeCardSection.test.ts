@@ -69,6 +69,7 @@ async function mountSection() {
 describe("RecipeCardSection", () => {
   beforeEach(() => {
     mocks.fetchMore.mockReset().mockResolvedValue([]);
+    vi.stubGlobal("usePullToRefresh", vi.fn());
     vi.stubGlobal("useDisplay", () => ({ smAndDown: ref(false) }));
     vi.stubGlobal("useMealieAuth", () => ({ user: ref({ groupSlug: "family" }) }));
     vi.stubGlobal("useNuxtApp", () => ({ $globals: { icons: {} } }));

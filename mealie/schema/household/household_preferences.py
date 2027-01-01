@@ -7,11 +7,8 @@ from sqlalchemy.orm.interfaces import LoaderOption
 from mealie.db.models.household.household import Household
 from mealie.db.models.household.preferences import HouseholdPreferencesModel
 from mealie.schema._mealie import MealieModel
-<<<<<<< HEAD
-from mealie.schema.recipe.recipe_ingredient import MeasurementSystem
-=======
 from mealie.schema._mealie.mealie_model import MealieOutModel
->>>>>>> upstream/mealie-next
+from mealie.schema.recipe.recipe_ingredient import MeasurementSystem
 
 
 class HouseholdPreferencesUpdate(MealieModel):
@@ -29,20 +26,15 @@ class HouseholdPreferencesUpdate(MealieModel):
     recipe_landscape_view: bool = False
     recipe_disable_comments: bool = False
 
-<<<<<<< HEAD
     default_measurement_system: MeasurementSystem | None = None
     """
     Measurement system AI-imported recipes are converted to. Null leaves the recipe in whatever
     system the source used.
     """
 
-
-class CreateHouseholdPreferences(UpdateHouseholdPreferences): ...
-=======
     def as_update_dict(self) -> dict[str, Any]:
         # Preserve the saved value when older clients omit this field.
         return self.model_dump(exclude={"mealplan_auto_timeline_events"} - self.model_fields_set)
->>>>>>> upstream/mealie-next
 
 
 class HouseholdPreferencesCreate(HouseholdPreferencesUpdate): ...

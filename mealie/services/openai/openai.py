@@ -571,25 +571,18 @@ class OpenAIService(BaseService):
 
         try:
             provider = provider or self._get_provider(attachments)
-<<<<<<< HEAD
             model = provider.model
-=======
             if not use_system_message:
                 message = f"{prompt}\n\n{message}"
->>>>>>> upstream/mealie-next
             user_messages: list[dict] = [{"type": "text", "text": message}]
             for attachment in attachments or []:
                 user_messages.append(attachment.build_message())
 
-<<<<<<< HEAD
-            response = await self._get_raw_response(prompt, user_messages, response_schema, provider)
-            log_request()
-            return response
-=======
-            return await self._get_raw_response(
+            response = await self._get_raw_response(
                 prompt, user_messages, response_schema, provider, use_system_message=use_system_message
             )
->>>>>>> upstream/mealie-next
+            log_request()
+            return response
         except openai.RateLimitError as e:
             log_request(e)
             raise exceptions.RateLimitError(str(e)) from e

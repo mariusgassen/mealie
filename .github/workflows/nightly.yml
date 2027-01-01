@@ -95,7 +95,6 @@ jobs:
       contents: read
       packages: write
     steps:
-<<<<<<< HEAD
       - name: Check out repository
         uses: actions/checkout@v6
 
@@ -104,12 +103,6 @@ jobs:
 
       - name: Log in to the Container registry (ghcr.io)
         uses: docker/login-action@v4
-=======
-      - name: Discord notification
-        env:
-          DISCORD_WEBHOOK: ${{ secrets.DISCORD_NIGHTLY_WEBHOOK }}
-        uses: Ilshidur/action-discord@d2594079a10f1d6739ee50a2471f0ca57418b554 # 0.4.0
->>>>>>> upstream/mealie-next
         with:
           registry: ghcr.io
           username: ${{ github.actor }}

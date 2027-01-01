@@ -73,7 +73,7 @@ def test_openai_parser(
 
 def test_openai_parser_chunks_large_batches(
     unique_local_group_id: UUID4,
-    parsed_ingredient_data: tuple[list[IngredientFood], list[IngredientUnit]],  # required so database is populated
+    parsed_ingredient_data: tuple[list[IngredientFoodOut], list[IngredientUnitOut]],  # required: DB is populated
     monkeypatch: pytest.MonkeyPatch,
 ):
     """
@@ -114,7 +114,7 @@ def test_openai_parser_chunks_large_batches(
 
 def test_openai_parser_falls_back_to_one_at_a_time_on_mismatch(
     unique_local_group_id: UUID4,
-    parsed_ingredient_data: tuple[list[IngredientFood], list[IngredientUnit]],  # required so database is populated
+    parsed_ingredient_data: tuple[list[IngredientFoodOut], list[IngredientUnitOut]],  # required: DB is populated
     monkeypatch: pytest.MonkeyPatch,
 ):
     """
@@ -152,7 +152,7 @@ def test_openai_parser_falls_back_to_one_at_a_time_on_mismatch(
 
 def test_openai_parser_splits_line_into_multiple_ingredients(
     unique_local_group_id: UUID4,
-    parsed_ingredient_data: tuple[list[IngredientFood], list[IngredientUnit]],  # required so database is populated
+    parsed_ingredient_data: tuple[list[IngredientFoodOut], list[IngredientUnitOut]],  # required: DB is populated
     monkeypatch: pytest.MonkeyPatch,
 ):
     """A line listing several foods ("salt and pepper") yields one ingredient per food, in order."""

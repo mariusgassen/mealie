@@ -1,5 +1,5 @@
 /* tslint:disable */
-/* eslint-disable */
+
 /**
 /* This file was automatically generated from pydantic models by running pydantic2ts.
 /* Do not modify it by hand - just update the pydantic models and then re-run the script
@@ -30,6 +30,31 @@ export interface AdminAboutInfo {
   defaultHousehold: string;
   buildId: string;
   recipeScraperVersion: string;
+}
+export interface AdminThemeOut {
+  theme: AppTheme;
+  defaults: AppTheme;
+  overridden: string[];
+}
+export interface AppTheme {
+  lightPrimary?: string;
+  lightAccent?: string;
+  lightSecondary?: string;
+  lightSuccess?: string;
+  lightInfo?: string;
+  lightWarning?: string;
+  lightError?: string;
+  lightBackground?: string;
+  lightSurface?: string;
+  darkPrimary?: string;
+  darkAccent?: string;
+  darkSecondary?: string;
+  darkSuccess?: string;
+  darkInfo?: string;
+  darkWarning?: string;
+  darkError?: string;
+  darkBackground?: string;
+  darkSurface?: string;
 }
 export interface AllBackups {
   imports: BackupFile[];
@@ -69,25 +94,25 @@ export interface AppStatistics {
   uncategorizedRecipes: number;
   untaggedRecipes: number;
 }
-export interface AppTheme {
-  lightPrimary?: string;
-  lightAccent?: string;
-  lightSecondary?: string;
-  lightSuccess?: string;
-  lightInfo?: string;
-  lightWarning?: string;
-  lightError?: string;
-  lightBackground?: string;
-  lightSurface?: string;
-  darkPrimary?: string;
-  darkAccent?: string;
-  darkSecondary?: string;
-  darkSuccess?: string;
-  darkInfo?: string;
-  darkWarning?: string;
-  darkError?: string;
-  darkBackground?: string;
-  darkSurface?: string;
+export interface AppThemeUpdate {
+  lightPrimary?: string | null;
+  lightAccent?: string | null;
+  lightSecondary?: string | null;
+  lightSuccess?: string | null;
+  lightInfo?: string | null;
+  lightWarning?: string | null;
+  lightError?: string | null;
+  lightBackground?: string | null;
+  lightSurface?: string | null;
+  darkPrimary?: string | null;
+  darkAccent?: string | null;
+  darkSecondary?: string | null;
+  darkSuccess?: string | null;
+  darkInfo?: string | null;
+  darkWarning?: string | null;
+  darkError?: string | null;
+  darkBackground?: string | null;
+  darkSurface?: string | null;
 }
 export interface CheckAppConfig {
   emailReady: boolean;
@@ -134,48 +159,6 @@ export interface Migrations {
   type: string;
   files?: MigrationFile[];
 }
-<<<<<<< HEAD
-export interface RecipeImport {
-  name: string;
-  status: boolean;
-  exception?: string | null;
-  slug?: string | null;
-}
-export interface SettingsImport {
-  name: string;
-  status: boolean;
-  exception?: string | null;
-}
-export interface UserImport {
-  name: string;
-  status: boolean;
-  exception?: string | null;
-}
-export interface AdminThemeOut {
-  theme: AppTheme;
-  defaults: AppTheme;
-  overridden: string[];
-}
-export interface AppThemeUpdate {
-  lightPrimary?: string | null;
-  lightAccent?: string | null;
-  lightSecondary?: string | null;
-  lightSuccess?: string | null;
-  lightInfo?: string | null;
-  lightWarning?: string | null;
-  lightError?: string | null;
-  lightBackground?: string | null;
-  lightSurface?: string | null;
-  darkPrimary?: string | null;
-  darkAccent?: string | null;
-  darkSecondary?: string | null;
-  darkSuccess?: string | null;
-  darkInfo?: string | null;
-  darkWarning?: string | null;
-  darkError?: string | null;
-  darkBackground?: string | null;
-  darkSurface?: string | null;
-}
 export interface ServerThemeOverrideOut {
   id: string;
   key: string;
@@ -190,6 +173,6 @@ export interface ThemePresetOut {
   name: string;
   colors: AppThemeUpdate;
 }
-=======
-export interface MealieOutModel {}
->>>>>>> upstream/mealie-next
+export interface MealieOutModel {
+  [k: string]: never;
+}

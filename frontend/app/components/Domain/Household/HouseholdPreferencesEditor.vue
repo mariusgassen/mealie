@@ -79,11 +79,7 @@
 </template>
 
 <script setup lang="ts">
-<<<<<<< HEAD
-import type { MeasurementSystem, ReadHouseholdPreferences } from "~/lib/api/types/household";
-=======
-import type { HouseholdPreferencesOut } from "~/lib/api/types/household";
->>>>>>> upstream/mealie-next
+import type { HouseholdPreferencesOut, MeasurementSystem } from "~/lib/api/types/household";
 
 const preferences = defineModel<HouseholdPreferencesOut>({ required: true });
 const local = reactive({ ...preferences.value });

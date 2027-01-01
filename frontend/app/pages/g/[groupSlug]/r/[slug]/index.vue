@@ -25,21 +25,12 @@ useSeoMeta({ title });
 
 const router = useRouter();
 
-<<<<<<< HEAD
-const recipe = ref<Recipe | null>(null);
+const recipe = ref<RecipeOut | null>(null);
 
 async function loadRecipe(slug: string) {
   const { recipe: data, fetchRecipe } = useRecipe(slug, false);
   await fetchRecipe();
   recipe.value = data.value;
-=======
-const recipe = ref<RecipeOut | null>(null);
-function loadRecipe() {
-  const { recipe: data } = useRecipe(slug);
-  watch(data, (value) => {
-    recipe.value = value;
-  });
->>>>>>> upstream/mealie-next
 }
 
 async function loadPublicRecipe(slug: string) {

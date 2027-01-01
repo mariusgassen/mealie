@@ -237,8 +237,8 @@ export function useParseIngredientsDialog(
         throw new Error("Failed to parse ingredients");
       }
 
-<<<<<<< HEAD
-      // Restore section titles from original ingredients — the parser doesn't return them
+      // The parser only sees the text, so restore what it can't return: section titles, and the
+      // reference ids that instruction steps link to
       // A single line can yield several parsed ingredients (e.g. "salt and pepper"), so results
       // that share an input belong to the same original line and its title
       let sourceIndex = -1;
@@ -251,17 +251,11 @@ export function useParseIngredientsDialog(
           sourceIndex += 1;
         }
         previousInput = parsed.input;
-        parsed.ingredient.title = filteredIngredients[sourceIndex]?.title || "";
-=======
-      // The parser only sees the text, so restore what it can't return: section titles, and the
-      // reference ids that instruction steps link to
-      data.forEach((parsed, index) => {
-        const original = filteredIngredients[index];
+        const original = filteredIngredients[sourceIndex];
         parsed.ingredient.title = original?.title || "";
         if (original?.referenceId) {
           parsed.ingredient.referenceId = original.referenceId;
         }
->>>>>>> upstream/mealie-next
       });
 
       const recipeRefs = ingredients.filter(ing => ing.referencedRecipe).map(ing => ({

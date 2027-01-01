@@ -27,6 +27,7 @@ function mountSettings(manager = true) {
   user.value = makeUser({ canManageHousehold: manager });
   return mount(Settings, {
     global: {
+      mocks: { $globals: { icons: {} } },
       stubs: {
         "BasePageTitle": { template: "<header><slot name='title' /></header>" },
         "BaseCardSectionTitle": true,

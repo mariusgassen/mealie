@@ -63,7 +63,7 @@ def test_non_uuid_group_is_ignored():
 
 def test_get_response_records_request_and_raw_response(monkeypatch: pytest.MonkeyPatch, group_id: UUID):
 
-    async def fake_raw_response(self, prompt, content, response_schema, provider):
+    async def fake_raw_response(self, prompt, content, response_schema, provider, use_system_message=True):
         self._last_raw_response = '{"text": "hi"}'
         return OpenAIText(text="hi")
 
@@ -85,7 +85,7 @@ def test_get_response_records_request_and_raw_response(monkeypatch: pytest.Monke
 
 def test_get_response_records_error(monkeypatch: pytest.MonkeyPatch, group_id: UUID):
 
-    async def failing_raw_response(self, prompt, content, response_schema, provider):
+    async def failing_raw_response(self, prompt, content, response_schema, provider, use_system_message=True):
         self._last_raw_response = "not json"
         raise ValueError("bad response")
 

@@ -40,76 +40,10 @@
                   </v-icon>
                   {{ $t("tool.tools") }}
                 </SearchFilter>
-<<<<<<< HEAD
-                <div :class="attrs.searchFilter.filterClass">
-                  <v-badge
-                    :model-value="!!state.queryFilterJSON.parts && state.queryFilterJSON.parts.length > 0"
-                    size="small"
-                    color="primary"
-                    :content="(state.queryFilterJSON.parts || []).length"
-                  >
-                    <v-btn
-                      size="small"
-                      color="primary"
-                      variant="tonal"
-                      @click="state.queryFilterMenu = !state.queryFilterMenu"
-                    >
-                      <v-icon start>
-                        {{ $globals.icons.filter }}
-                      </v-icon>
-                      {{ $t("recipe-finder.other-filters") }}
-                      <BaseDialog
-                        v-model="state.queryFilterMenu"
-                        :title="$t('recipe-finder.other-filters')"
-                        :icon="$globals.icons.filter"
-                        width="100%"
-                        max-width="1100px"
-                        :submit-disabled="!state.queryFilterEditorValue"
-                        can-confirm
-                        @confirm="saveQueryFilter"
-                      >
-                        <v-card-text>
-                          <QueryFilterBuilder
-                            :key="state.queryFilterMenuKey"
-                            :initial-query-filter="state.queryFilterJSON"
-                            :field-defs="queryFilterBuilderFields"
-                            @input="(value) => state.queryFilterEditorValue = value"
-                            @input-j-s-o-n="(value) => state.queryFilterEditorValueJSON = value"
-                          />
-                        </v-card-text>
-                        <template #custom-card-action>
-                          <BaseButton
-                            color="error"
-                            type="submit"
-                            @click="clearQueryFilter"
-                          >
-                            <template #icon>
-                              {{ $globals.icons.close }}
-                            </template>
-                            {{ $t("search.clear-selection") }}
-                          </BaseButton>
-                        </template>
-                      </BaseDialog>
-                    </v-btn>
-                  </v-badge>
-                </div>
-=======
                 <QueryFilterChips
                   v-model:fields="filterFields"
                   :field-defs="filterFieldDefs"
                 />
-              </v-col>
-            </v-row>
-            <!-- Settings Menu -->
-            <v-row
-              no-gutters
-              class="mb-2"
-            >
-              <v-col
-                cols="12"
-                :class="attrs.settings.colClass"
-              >
->>>>>>> upstream/mealie-next
                 <v-menu
                   v-model="state.settingsMenu"
                   offset-y
@@ -509,15 +443,7 @@ const attrs = computed(() => {
       },
     },
     searchFilter: {
-<<<<<<< HEAD
       colClass: "d-flex flex-wrap align-center ga-2",
-      filterClass: "",
-=======
-      colClass: useMobile.value ? "d-flex flex-wrap justify-end" : "d-flex flex-wrap justify-start",
-    },
-    settings: {
-      colClass: useMobile.value ? "d-flex flex-wrap justify-end" : "d-flex flex-wrap justify-start",
->>>>>>> upstream/mealie-next
     },
   };
 });

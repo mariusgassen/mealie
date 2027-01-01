@@ -397,7 +397,6 @@ def test_download_video_passes_configured_cookiefile(settings_stub, fake_yt_dlp,
     assert fake_yt_dlp.last_opts["cookiefile"] == "/data/cookies.txt"
 
 
-<<<<<<< HEAD
 def test_download_video_never_downloads_the_media_file(settings_stub, fake_yt_dlp, tmp_path):
     """download_video only fetches metadata and subtitles - the audio/video file is only
     downloaded separately, by download_audio, when Whisper transcription is actually needed."""
@@ -415,9 +414,10 @@ def test_download_audio_downloads_the_media_file(settings_stub, fake_yt_dlp, tmp
     transcription_module.download_audio("https://example.com/video", tmp_path)
 
     assert fake_yt_dlp.last_opts["skip_download"] is False
-    assert fake_yt_dlp.last_opts["format"] == "bestaudio/best"
+    assert fake_yt_dlp.last_opts["format"].endswith("bestaudio/best")
     assert fake_yt_dlp.last_opts["postprocessors"][0]["key"] == "FFmpegExtractAudio"
-=======
+
+
 _RealYoutubeDL = yt_dlp.YoutubeDL
 
 
@@ -474,8 +474,8 @@ def _select_format(selector: str, formats: list[dict]) -> dict:
     [_tiktok_formats(), _youtube_formats()],
     ids=["tiktok", "youtube"],
 )
-def test_download_video_selects_format_with_video_and_audio(settings_stub, fake_yt_dlp, tmp_path, formats):
-    transcription_module.download_video("https://example.com/video", tmp_path)
+def test_download_audio_selects_format_with_video_and_audio(settings_stub, fake_yt_dlp, tmp_path, formats):
+    transcription_module.download_audio("https://example.com/video", tmp_path)
 
     selected = _select_format(fake_yt_dlp.last_opts["format"], formats)
 
@@ -483,11 +483,10 @@ def test_download_video_selects_format_with_video_and_audio(settings_stub, fake_
     assert selected["acodec"] != "none"
 
 
-def test_download_video_falls_back_to_audio_only_format(settings_stub, fake_yt_dlp, tmp_path):
-    transcription_module.download_video("https://example.com/video", tmp_path)
+def test_download_audio_falls_back_to_audio_only_format(settings_stub, fake_yt_dlp, tmp_path):
+    transcription_module.download_audio("https://example.com/video", tmp_path)
 
     selected = _select_format(fake_yt_dlp.last_opts["format"], _audio_only_formats())
 
     assert selected["vcodec"] == "none"
     assert selected["acodec"] != "none"
->>>>>>> upstream/mealie-next

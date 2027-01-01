@@ -1,5 +1,5 @@
 /* tslint:disable */
-/* eslint-disable */
+
 /**
 /* This file was automatically generated from pydantic models by running pydantic2ts.
 /* Do not modify it by hand - just update the pydantic models and then re-run the script
@@ -588,6 +588,8 @@ export interface ScrapeRecipeAI {
   url?: string | null;
   translateLanguage?: string | null;
   createNewOrganizers?: boolean;
+  includeTranscription?: boolean;
+  convertMeasurementSystem?: boolean;
 }
 export interface ScrapeRecipeBase {
   includeTags?: boolean;
@@ -652,7 +654,9 @@ export interface UnitFoodBase {
 export interface UpdateImageResponse {
   image: string;
 }
-export interface MealieOutModel {}
+export interface MealieOutModel {
+  [k: string]: never;
+}
 export interface RequestQuery {
   orderBy?: string | null;
   orderByNullPosition?: OrderByNullPosition | null;

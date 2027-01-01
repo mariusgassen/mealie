@@ -15,14 +15,8 @@
             :min="0"
             density="compact"
             :label="$t('recipe.servings')"
-<<<<<<< HEAD
             control-variant="hidden"
             @update:model-value="recipe.recipeServings = $event"
-=======
-            variant="underlined"
-            hide-controls
-            @update:model-value="recipe.recipeServings = $event ?? 0"
->>>>>>> upstream/mealie-next
           />
         </v-col>
         <v-col cols="3">
@@ -31,14 +25,8 @@
             :min="0"
             density="compact"
             :label="$t('recipe.yield')"
-<<<<<<< HEAD
             control-variant="hidden"
             @update:model-value="recipe.recipeYieldQuantity = $event"
-=======
-            variant="underlined"
-            hide-controls
-            @update:model-value="recipe.recipeYieldQuantity = $event ?? 0"
->>>>>>> upstream/mealie-next
           />
         </v-col>
         <v-col cols="6">

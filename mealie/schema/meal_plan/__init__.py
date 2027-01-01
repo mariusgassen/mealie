@@ -21,11 +21,11 @@ __all__ = [
     "PlanEntryType",
     "PlanEntryUpdate",
     "RandomPlanEntryCreate",
+    "MealPlanICalTokenOut",
     "PlanRulesCreate",
     "PlanRulesDay",
     "PlanRulesOut",
     "PlanRulesPagination",
     "PlanRulesSave",
     "PlanRulesType",
-    "MealPlanICalTokenOut",
 ]

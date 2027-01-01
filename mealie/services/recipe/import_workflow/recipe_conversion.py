@@ -1,18 +1,13 @@
 from pydantic.alias_generators import to_camel
 
 from mealie.core.exceptions import SlugError
-<<<<<<< HEAD
 from mealie.schema.openai.recipe import (
     OpenAIRecipe,
     OpenAIRecipeIngredient,
     OpenAIRecipeInstruction,
     OpenAIRecipeNotes,
 )
-from mealie.schema.recipe.recipe import Recipe, create_recipe_slug
-=======
-from mealie.schema.openai.recipe import OpenAIRecipe
 from mealie.schema.recipe.recipe import RecipeDraft, create_recipe_slug
->>>>>>> upstream/mealie-next
 from mealie.schema.recipe.recipe_ingredient import RecipeIngredient
 from mealie.schema.recipe.recipe_notes import RecipeNote
 from mealie.schema.recipe.recipe_nutrition import Nutrition
@@ -102,7 +97,7 @@ def to_recipe(ctx: WorkflowContext, openai_recipe: OpenAIRecipe) -> RecipeDraft:
     )
 
 
-def to_openai_recipe(recipe: Recipe) -> OpenAIRecipe:
+def to_openai_recipe(recipe: RecipeDraft) -> OpenAIRecipe:
     """
     Puts a draft recipe back into the provider's own schema.
 

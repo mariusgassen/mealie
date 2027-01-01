@@ -1,6 +1,6 @@
 from mealie.core.root_logger import get_logger
 from mealie.schema.openai.recipe import OpenAIRecipe
-from mealie.schema.recipe.recipe import Recipe
+from mealie.schema.recipe.recipe import RecipeDraft
 from mealie.schema.recipe.recipe_ingredient import MeasurementSystem
 from mealie.services.scraper import cleaner
 
@@ -47,7 +47,7 @@ class ConvertMeasurementSystemStep(WorkflowStep):
         source = ctx.compiled_source.measurement_system if ctx.compiled_source else None
         return target != source
 
-    def _build_message(self, ctx: WorkflowContext, recipe: Recipe, target: MeasurementSystem) -> str:
+    def _build_message(self, ctx: WorkflowContext, recipe: RecipeDraft, target: MeasurementSystem) -> str:
         convertible = to_openai_recipe(recipe)
 
         return "\n\n".join(

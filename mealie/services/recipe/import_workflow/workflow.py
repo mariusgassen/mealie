@@ -5,11 +5,8 @@ from .context import StepOutcome, WorkflowContext, WorkflowResult
 from .steps import (
     BuildRecipeStep,
     CompileSourceStep,
-<<<<<<< HEAD
     ConvertMeasurementSystemStep,
-=======
     EnrichInstructionsStep,
->>>>>>> upstream/mealie-next
     ResolveOrganizersStep,
     TranslateRecipeStep,
 )

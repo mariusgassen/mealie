@@ -170,13 +170,6 @@ mise run docker:prod                # Build and run production Docker compose
 
 ### Before Submitting a PR
 
-<<<<<<< HEAD
-1. **Draft PRs are optional:** Create a draft PR early if you want feedback while working, or open directly as ready when complete
-2. **Verify code generation:** If you modified Pydantic schemas, ensure `task dev:generate` was run
-3. **Follow Conventional Commits:** Title your PR `<type>: <description>`, using only a type this repo's PR title check (`.github/workflows/pull-request-lint.yml`) allows: `feat`, `fix`, `docs`, `chore`, or `dev`. Other conventional-commit types (e.g. `ci`, `refactor`, `test`, `style`, `perf`, `build`) are not configured here and will fail the check. An optional scope is allowed, limited to `deps`, `auto`, `l10n`, or `config` (e.g. `fix(deps): ...`). Examples: `fix: ...`, `feat(config): ...`. PRs labeled `bot` or `ignore-semantic-pull-request` skip the title check.
-4. **Fill in the PR template headings:** The `Validate PR template` check (same workflow) fails unless the PR description contains every heading that `.github/pull_request_template.md` marks `_(REQUIRED)_`. Currently those are `## What this PR does / why we need it:`, `## Which issue(s) this PR fixes:` and `## AI / LLM Assistance`. Copy the headings verbatim (a PR with no related issue still needs the heading, e.g. with "None"). Optional sections (`## Special notes for your reviewer:`, `## Testing`) may be filled in or dropped. The check re-runs when the PR is edited, and is skipped for bot-authored and `l10n`-labeled PRs. This overrides the generic PR-body guidance: always use this structure.
-5. **Add release notes:** Include user-facing changes in the PR description
-=======
 Read `CONTRIBUTING.md` first. Its "Writing Style" section sets the rules for PR titles, PR bodies, and commit messages written by an LLM.
 
 
@@ -184,11 +177,10 @@ Read `CONTRIBUTING.md` first. Its "Writing Style" section sets the rules for PR 
 2. **Do not open a PR that modifies another open PR:** Suggest changes in a review on the original, or wait until it is merged
 3. **Get a maintainer's go-ahead for new features:** This happens in a feature request discussion or on Discord, before the PR is opened. If the user has not mentioned one, ask them
 4. **Only open a PR for complete work:** A draft is fine while you get CI passing, but not to share an idea or claim work. Drafts should be short-lived: mark the PR as ready for review or close it within a few days
-5. **Fill out the PR template:** Use `.github/pull_request_template.md` as the PR body and complete every required section. PRs that skip it may be closed
+5. **Fill out the PR template:** Use `.github/pull_request_template.md` as the PR body and complete every required section (copy the `_(REQUIRED)_` headings verbatim; the `Validate PR template` check fails otherwise). PRs that skip it may be closed
 6. **Verify code generation:** If you modified Pydantic schemas, ensure `mise run dev:generate` was run
-7. **Follow Conventional Commits:** Title your PR according to the conventional commits format (see PR template)
+7. **Follow Conventional Commits:** Title your PR `<type>: <description>`, using only a type this repo's PR title check (`.github/workflows/pull-request-lint.yml`) allows: `feat`, `fix`, `docs`, `chore`, or `dev`. An optional scope is allowed, limited to `deps`, `auto`, `l10n`, or `config`. PRs labeled `bot` or `ignore-semantic-pull-request` skip the title check
 8. **Add release notes:** Include user-facing changes in the PR description
->>>>>>> upstream/mealie-next
 
 ### What to Review
 
@@ -240,13 +232,8 @@ Read `CONTRIBUTING.md` first. Its "Writing Style" section sets the rules for PR 
 - **Don't manually edit generated files:** `frontend/app/lib/api/types/`, schema `__init__.py` files
 - **Repository context:** Repos are group/household-scoped - passing wrong IDs causes 404s
 - **Session handling:** Don't create sessions manually, use dependency injection or `session_context()`
-<<<<<<< HEAD
-- **Schema changes require codegen:** After changing Pydantic models, run `task dev:generate`
-- **Translation files:** Add new strings to both `en-US` and `de-DE` locale files - all other locales are managed by Crowdin
-=======
 - **Schema changes require codegen:** After changing Pydantic models, run `mise run dev:generate`
-- **Translation files:** Only modify `en-US` locale files - all other locales are managed by Crowdin
->>>>>>> upstream/mealie-next
+- **Translation files:** Add new strings to both `en-US` and `de-DE` locale files - all other locales are managed by Crowdin
 - **Dev containers:** This project uses VS Code dev containers - leverage the pre-configured environment
 - **Task commands:** Use `mise run` tasks instead of direct tool invocation for consistency
 

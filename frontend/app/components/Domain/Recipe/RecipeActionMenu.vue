@@ -6,7 +6,6 @@
     elevation="0"
   >
     <v-spacer />
-<<<<<<< HEAD
     <div class="custom-btn-group ma-1">
       <v-tooltip location="bottom" color="info">
         <template #activator="{ props: tooltipProps }">
@@ -37,10 +36,6 @@
         :recipe-id="recipe.id!"
         show-always
       />
-=======
-    <div v-if="!open" class="custom-btn-group ma-1">
-      <RecipeFavoriteBadge v-if="loggedIn" color="info" button-style :recipe-id="recipe.id" show-always />
->>>>>>> upstream/mealie-next
       <RecipeTimelineBadge
         v-if="loggedIn"
         class="ml-1"

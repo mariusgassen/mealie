@@ -426,29 +426,22 @@ class RecipeScraperOpenAI(ABCScraperStrategy):
 
 
 class RecipeScraperOpenAITranscription(ABCScraperStrategy):
-<<<<<<< HEAD
     """
     Parses a recipe directly from a video's transcript: its subtitles if it has any, otherwise
     an AI transcription of its audio. A video with neither falls through to `RecipeScraperOpenAI`,
     which still gets its title, description, and thumbnail via the same video compiler.
     """
-=======
+
     uses_ai = True
->>>>>>> upstream/mealie-next
 
     def can_scrape(self) -> bool:
         if not self.url:
             return False
 
-<<<<<<< HEAD
-        settings = self.repos.group_ai_provider_settings.get_one(self.repos.group_id)
-        if not (settings and settings.ai_enabled):
-=======
         group_id = self.repos.scoped_group_id
 
         settings = self.repos.group_ai_provider_settings.get_one(group_id) if group_id else None
-        if not (settings and settings.audio_provider_enabled):
->>>>>>> upstream/mealie-next
+        if not (settings and settings.ai_enabled):
             return False
 
         # Check if we can actually download something to transcribe
