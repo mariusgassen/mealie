@@ -50,20 +50,26 @@
           class="recipe-editor"
         >
           <RecipeEditSection :title="$t('recipe.edit-section-basics')">
-            <RecipePageInfoEditor v-model="recipe" />
+            <v-form ref="infoForm" @submit.prevent>
+              <RecipePageInfoEditor v-model="recipe" />
+            </v-form>
           </RecipeEditSection>
           <RecipeEditSection :title="$t('recipe.edit-section-photo')">
             <RecipePageEditorToolbar v-model="recipe" />
           </RecipeEditSection>
-          <RecipePageIngredientEditor v-model="recipe" class="edit-section" />
+          <v-form ref="ingredientForm" @submit.prevent>
+            <RecipePageIngredientEditor v-model="recipe" class="edit-section" />
+          </v-form>
           <div class="edit-section">
-            <RecipePageInstructions
-              v-model="recipe.recipeInstructions"
-              v-model:assets="recipe.assets"
-              :recipe="displayedRecipe"
-              :scale="scale"
-              :ingredient-storage-key="ingredientStorageKey"
-            />
+            <v-form ref="instructionForm" @submit.prevent>
+              <RecipePageInstructions
+                v-model="recipe.recipeInstructions"
+                v-model:assets="recipe.assets"
+                :recipe="displayedRecipe"
+                :scale="scale"
+                :ingredient-storage-key="ingredientStorageKey"
+              />
+            </v-form>
             <div class="d-flex">
               <RecipeDialogBulkAdd class="ml-auto my-2 mr-1" @bulk-data="addStep" />
               <BaseButton class="my-2" @click="addStep()">
@@ -71,7 +77,9 @@
               </BaseButton>
             </div>
           </div>
-          <RecipePageOrganizers v-model="recipe" @item-selected="chipClicked" />
+          <v-form ref="organizersForm" @submit.prevent>
+            <RecipePageOrganizers v-model="recipe" @item-selected="chipClicked" />
+          </v-form>
           <RecipeNotes v-model="recipe.notes" :edit="true" />
           <RecipePageFooter v-model="recipe" />
         </v-card-text>
@@ -175,22 +183,6 @@
       :ingredient-storage-key="ingredientStorageKey"
       @close="toggleCookMode()"
     />
-    <!-- Floating save button when toolbar scrolls out of view -->
-    <v-fab
-      v-if="isEditMode && !toolbarVisible"
-      color="success"
-      location="bottom end"
-      size="large"
-      app
-      appear
-      class="d-print-none"
-      @click="saveRecipe"
-    >
-      <v-icon>{{ $globals.icons.save }}</v-icon>
-      <v-tooltip activator="parent" location="left">
-        {{ $t("general.save") }}
-      </v-tooltip>
-    </v-fab>
     <!-- Cook mode displays two columns with ingredients and instructions side by side, each being scrolled individually, allowing to view both at the same time -->
     <!-- The calc is to account for the navabar height (48px) -->
     <v-sheet

@@ -42,6 +42,7 @@ import { useGlobalI18n } from "~/composables/use-global-i18n";
 
 const i18n = useGlobalI18n();
 const { $globals } = useNuxtApp();
+const display = useDisplay();
 
 const { sidebar, toggleSidebar } = useSidebarState();
 

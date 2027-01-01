@@ -258,11 +258,10 @@ import RecipeIngredients from "~/components/Domain/Recipe/RecipeIngredients.vue"
 import RecipePageScale from "~/components/Domain/Recipe/RecipePage/RecipePageParts/RecipePageScale.vue";
 import { ingredientsForStep } from "~/composables/recipe-page/use-cook-step-ingredients";
 import { useCookView } from "~/composables/recipe-page/use-cook-view";
-import type { NoUndefinedField } from "~/lib/api/types/non-generated";
-import type { Recipe } from "~/lib/api/types/recipe";
+import type { RecipeOut } from "~/lib/api/types/recipe";
 
 interface Props {
-  recipe: NoUndefinedField<Recipe>;
+  recipe: RecipeOut;
   ingredientStorageKey?: string;
 }
 const props = withDefaults(defineProps<Props>(), {
